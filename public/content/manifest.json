@@ -36,6 +36,26 @@
       "theoryLanguage": "ru"
     },
     {
+      "id": "react-frontend-developer",
+      "version": "1.0.0",
+      "title": "Interview Questions React Frontend Developer",
+      "description": "Вопросы и ответы для подготовки к собеседованию: HTML, CSS, JavaScript, TypeScript, React, состояние и инструменты.",
+      "language": "ru",
+      "tags": [
+        "react",
+        "frontend",
+        "javascript",
+        "typescript",
+        "interview"
+      ],
+      "appearance": {
+        "accent": "#2563eb",
+        "pattern": "grid"
+      },
+      "packUrl": "packs/react-frontend-developer/pack.json",
+      "theoryLanguage": "ru"
+    },
+    {
       "id": "become-a-barista",
       "version": "1.2.0",
       "title": "Стань бариста",

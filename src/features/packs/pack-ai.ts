@@ -53,6 +53,12 @@ const LEVEL_GUIDANCE: Record<string, string> = {
   A2: 'Two linked ideas or a short situation. Include one contrast with a typical mistake, and make the learner read the context instead of only recognising a form.',
   B1: 'Use a longer context or a short dialogue. Include transformation, paraphrase or error correction, and at least one non-obvious distractor.',
   B2: 'Use subtle distinctions, register or nuance and multi-step reasoning. Distractors must be plausible at an advanced level.',
+  JUNIOR:
+    'Check fundamentals: one concept per task, short realistic snippets, clear expected output. Do not hide the point in obscure APIs.',
+  MIDDLE:
+    'Use practical scenarios and debugging: code that almost works, trade-offs, common mistakes, and questions about why a solution is better.',
+  SENIOR:
+    'Use architecture, edge cases, performance and trade-offs. Expect justified decisions, awareness of alternatives and consequences, not definitions.',
 };
 
 export function levelGuidance(level: string) {

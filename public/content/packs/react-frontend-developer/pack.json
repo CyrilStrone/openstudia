@@ -1,0 +1,660 @@
+{
+  "schemaVersion": 2,
+  "id": "react-frontend-developer",
+  "version": "1.0.0",
+  "title": "Interview Questions React Frontend Developer",
+  "description": "Вопросы и ответы для подготовки к собеседованию: HTML, CSS, JavaScript, TypeScript, React, состояние и инструменты.",
+  "language": "ru",
+  "theoryLanguage": "ru",
+  "tags": [
+    "react",
+    "frontend",
+    "javascript",
+    "typescript",
+    "interview"
+  ],
+  "appearance": {
+    "accent": "#2563eb",
+    "pattern": "grid"
+  },
+  "generation": {
+    "enabled": true,
+    "instructions": "Use modern frontend practices supported by current browsers and current React and TypeScript. Prefer practical interview questions and trade-offs over trivia. Avoid obsolete APIs, legacy class-component patterns, and outdated tool versions. For code tasks, use short runnable snippets. Explanations should say why an answer is right, not only what it is.",
+    "taskTypes": [
+      "single-choice",
+      "multiple-choice",
+      "short-answer",
+      "cloze",
+      "spot-error",
+      "open-response",
+      "code-line",
+      "code-block"
+    ]
+  },
+  "groups": [
+    {
+      "id": "html",
+      "title": "HTML",
+      "order": 10
+    },
+    {
+      "id": "css",
+      "title": "CSS",
+      "order": 20
+    },
+    {
+      "id": "javascript",
+      "title": "JavaScript",
+      "order": 30
+    },
+    {
+      "id": "typescript",
+      "title": "TypeScript",
+      "order": 40
+    },
+    {
+      "id": "react",
+      "title": "React",
+      "order": 50
+    },
+    {
+      "id": "state",
+      "title": "Состояние и Redux",
+      "order": 60
+    },
+    {
+      "id": "web",
+      "title": "Браузер и веб",
+      "order": 70
+    },
+    {
+      "id": "tooling",
+      "title": "Сборка и инструменты",
+      "order": 80
+    },
+    {
+      "id": "devops",
+      "title": "Git, Docker, CI/CD",
+      "order": 90
+    },
+    {
+      "id": "engineering",
+      "title": "Тестирование и архитектура",
+      "order": 100
+    }
+  ],
+  "levels": [
+    "Junior",
+    "Middle",
+    "Senior"
+  ],
+  "catalog": [
+    {
+      "id": "html-basics",
+      "order": 10,
+      "group": "html",
+      "level": "Junior",
+      "title": "HTML: документ и элементы",
+      "description": "Структура документа, теги, атрибуты, ссылки, мета-теги, формы и подключение ресурсов.",
+      "theory": "theory/html-basics.md",
+      "testSets": [],
+      "rules": [],
+      "promptNotes": [
+        "Test document structure and attributes on realistic snippets, not tag trivia.",
+        "Prefer questions where choosing the right element or attribute changes behaviour."
+      ],
+      "validation": {
+        "cloze": {
+          "optionGroups": []
+        }
+      },
+      "prompts": {}
+    },
+    {
+      "id": "html-semantics",
+      "order": 20,
+      "group": "html",
+      "level": "Middle",
+      "title": "Семантика, SEO и доступность",
+      "description": "Семантические элементы, ARIA, формы, скринридеры, SEO и структура страницы.",
+      "theory": "theory/html-semantics.md",
+      "testSets": [],
+      "rules": [],
+      "promptNotes": [
+        "Test accessibility decisions and semantic choice, not definitions of every ARIA role.",
+        "Prefer concrete markup fixes over abstract advice."
+      ],
+      "validation": {
+        "cloze": {
+          "optionGroups": []
+        }
+      },
+      "prompts": {}
+    },
+    {
+      "id": "html-media",
+      "order": 30,
+      "group": "html",
+      "level": "Middle",
+      "title": "Медиа и встроенный контент",
+      "description": "Изображения, picture/srcset, SVG, Canvas, iframe, видео, Web Components и Shadow DOM.",
+      "theory": "theory/html-media.md",
+      "testSets": [],
+      "rules": [],
+      "promptNotes": [
+        "Test when to use img, picture, svg, canvas or iframe and what trade-off drives the choice.",
+        "Include at least one performance or accessibility consideration."
+      ],
+      "validation": {
+        "cloze": {
+          "optionGroups": []
+        }
+      },
+      "prompts": {}
+    },
+    {
+      "id": "css-basics",
+      "order": 10,
+      "group": "css",
+      "level": "Junior",
+      "title": "CSS: каскад и основы",
+      "description": "Каскад, специфичность, наследование, box model, единицы, селекторы и переменные.",
+      "theory": "theory/css-basics.md",
+      "testSets": [],
+      "rules": [],
+      "promptNotes": [
+        "Test cascade and specificity with concrete selectors, not memorised definitions.",
+        "Include at least one task where two plausible solutions differ in maintainability."
+      ],
+      "validation": {
+        "cloze": {
+          "optionGroups": []
+        }
+      },
+      "prompts": {}
+    },
+    {
+      "id": "css-layout",
+      "order": 20,
+      "group": "css",
+      "level": "Middle",
+      "title": "CSS: раскладка",
+      "description": "Flexbox, Grid, позиционирование, z-index, переполнение и выравнивание.",
+      "theory": "theory/css-layout.md",
+      "testSets": [],
+      "rules": [],
+      "promptNotes": [
+        "Test layout reasoning with realistic component requirements.",
+        "Ask for the layout mechanism, not only property names."
+      ],
+      "validation": {
+        "cloze": {
+          "optionGroups": []
+        }
+      },
+      "prompts": {}
+    },
+    {
+      "id": "css-responsive",
+      "order": 30,
+      "group": "css",
+      "level": "Middle",
+      "title": "CSS: адаптивность",
+      "description": "Media queries, container queries, mobile-first, тёмная тема, печать и адаптивные единицы.",
+      "theory": "theory/css-responsive.md",
+      "testSets": [],
+      "rules": [],
+      "promptNotes": [
+        "Test responsive decisions, not exact breakpoint numbers.",
+        "Prefer modern container queries when the scenario is component-based."
+      ],
+      "validation": {
+        "cloze": {
+          "optionGroups": []
+        }
+      },
+      "prompts": {}
+    },
+    {
+      "id": "css-visual",
+      "order": 40,
+      "group": "css",
+      "level": "Middle",
+      "title": "CSS: визуальное оформление",
+      "description": "Шрифты, фон, границы, тени, градиенты, трансформации, анимации и фильтры.",
+      "theory": "theory/css-visual.md",
+      "testSets": [],
+      "rules": [],
+      "promptNotes": [
+        "Test visual effect choice and performance impact.",
+        "Include at least one task about animation accessibility or reduced motion."
+      ],
+      "validation": {
+        "cloze": {
+          "optionGroups": []
+        }
+      },
+      "prompts": {}
+    },
+    {
+      "id": "js-basics",
+      "order": 10,
+      "group": "javascript",
+      "level": "Junior",
+      "title": "JavaScript: типы и основы",
+      "description": "Типы, приведение, равенство, область видимости, var/let/const, операторы и числа.",
+      "theory": "theory/js-basics.md",
+      "testSets": [],
+      "rules": [],
+      "promptNotes": [
+        "Use small runnable snippets and avoid engine-specific trivia.",
+        "Test output prediction and the reason behind it."
+      ],
+      "validation": {
+        "cloze": {
+          "optionGroups": []
+        }
+      },
+      "prompts": {}
+    },
+    {
+      "id": "js-functions",
+      "order": 20,
+      "group": "javascript",
+      "level": "Middle",
+      "title": "JavaScript: функции и this",
+      "description": "Функции, this, замыкания, стрелочные функции, hoisting, bind/call/apply и debounce.",
+      "theory": "theory/js-functions.md",
+      "testSets": [],
+      "rules": [],
+      "promptNotes": [
+        "Test this, closures and arrow functions with code, not definitions.",
+        "Include at least one practical debounce/throttle or partial-application task."
+      ],
+      "validation": {
+        "cloze": {
+          "optionGroups": []
+        }
+      },
+      "prompts": {}
+    },
+    {
+      "id": "js-objects",
+      "order": 30,
+      "group": "javascript",
+      "level": "Middle",
+      "title": "JavaScript: объекты и прототипы",
+      "description": "Объекты, прототипы, классы, копирование, деструктуризация, Map/Set и дескрипторы.",
+      "theory": "theory/js-objects.md",
+      "testSets": [],
+      "rules": [],
+      "promptNotes": [
+        "Test prototype lookup, copying and class semantics with practical examples.",
+        "Distinguish shallow and deep copy explicitly."
+      ],
+      "validation": {
+        "cloze": {
+          "optionGroups": []
+        }
+      },
+      "prompts": {}
+    },
+    {
+      "id": "js-arrays",
+      "order": 40,
+      "group": "javascript",
+      "level": "Junior",
+      "title": "JavaScript: массивы",
+      "description": "Методы массивов, итерация, сортировка, reduce, копирование и иммутабельность.",
+      "theory": "theory/js-arrays.md",
+      "testSets": [],
+      "rules": [],
+      "promptNotes": [
+        "Test method choice and mutation behaviour.",
+        "Prefer tasks that transform data instead of reciting method signatures."
+      ],
+      "validation": {
+        "cloze": {
+          "optionGroups": []
+        }
+      },
+      "prompts": {}
+    },
+    {
+      "id": "js-async",
+      "order": 50,
+      "group": "javascript",
+      "level": "Senior",
+      "title": "JavaScript: асинхронность",
+      "description": "Event loop, промисы, async/await, таймеры, микротаски, генераторы и стримы.",
+      "theory": "theory/js-async.md",
+      "testSets": [],
+      "rules": [],
+      "promptNotes": [
+        "Test event-loop ordering and async error handling with code.",
+        "Avoid questions that depend on a specific engine implementation detail."
+      ],
+      "validation": {
+        "cloze": {
+          "optionGroups": []
+        }
+      },
+      "prompts": {}
+    },
+    {
+      "id": "js-dom",
+      "order": 60,
+      "group": "javascript",
+      "level": "Middle",
+      "title": "JavaScript: DOM и события",
+      "description": "DOM, события, делегирование, BOM, storage, fetch, history и формы.",
+      "theory": "theory/js-dom.md",
+      "testSets": [],
+      "rules": [],
+      "promptNotes": [
+        "Test DOM and event behaviour in realistic browser scenarios.",
+        "Include at least one event-delegation or cleanup question."
+      ],
+      "validation": {
+        "cloze": {
+          "optionGroups": []
+        }
+      },
+      "prompts": {}
+    },
+    {
+      "id": "ts-basics",
+      "order": 10,
+      "group": "typescript",
+      "level": "Middle",
+      "title": "TypeScript: основы",
+      "description": "Базовые типы, интерфейсы, объединения, сужение, enums, any/unknown/never.",
+      "theory": "theory/ts-basics.md",
+      "testSets": [],
+      "rules": [],
+      "promptNotes": [
+        "Test type narrowing and correct typings with small snippets.",
+        "Prefer unknown over any in safety questions."
+      ],
+      "validation": {
+        "cloze": {
+          "optionGroups": []
+        }
+      },
+      "prompts": {}
+    },
+    {
+      "id": "ts-advanced",
+      "order": 20,
+      "group": "typescript",
+      "level": "Senior",
+      "title": "TypeScript: продвинутые типы",
+      "description": "Generics, utility types, conditional/mapped types, infer, decorators и tsconfig.",
+      "theory": "theory/ts-advanced.md",
+      "testSets": [],
+      "rules": [],
+      "promptNotes": [
+        "Test generics, utility types and inference with code.",
+        "Avoid obsolete decorator syntax; prefer current standard decorators when relevant."
+      ],
+      "validation": {
+        "cloze": {
+          "optionGroups": []
+        }
+      },
+      "prompts": {}
+    },
+    {
+      "id": "react-basics",
+      "order": 10,
+      "group": "react",
+      "level": "Junior",
+      "title": "React: основы",
+      "description": "JSX, компоненты, props, state, ключи, события, формы и базовый рендеринг.",
+      "theory": "theory/react-basics.md",
+      "testSets": [],
+      "rules": [],
+      "promptNotes": [
+        "Use function components and hooks; do not present class components as the current default.",
+        "Test rendering and state reasoning with small examples."
+      ],
+      "validation": {
+        "cloze": {
+          "optionGroups": []
+        }
+      },
+      "prompts": {}
+    },
+    {
+      "id": "react-hooks",
+      "order": 20,
+      "group": "react",
+      "level": "Middle",
+      "title": "React: hooks",
+      "description": "useState, useEffect, useMemo, useCallback, useRef, context, reducer и свои хуки.",
+      "theory": "theory/react-hooks.md",
+      "testSets": [],
+      "rules": [],
+      "promptNotes": [
+        "Test hook dependencies, effect cleanup and stale closures with realistic bugs.",
+        "Prefer questions that ask what will happen and how to fix it."
+      ],
+      "validation": {
+        "cloze": {
+          "optionGroups": []
+        }
+      },
+      "prompts": {}
+    },
+    {
+      "id": "react-performance",
+      "order": 30,
+      "group": "react",
+      "level": "Senior",
+      "title": "React: производительность",
+      "description": "Virtual DOM, reconciliation, memo, профилирование, lazy/Suspense и виртуализация.",
+      "theory": "theory/react-performance.md",
+      "testSets": [],
+      "rules": [],
+      "promptNotes": [
+        "Test why a component re-renders and what actually helps, not memo by default.",
+        "Prefer measurement and trade-off questions."
+      ],
+      "validation": {
+        "cloze": {
+          "optionGroups": []
+        }
+      },
+      "prompts": {}
+    },
+    {
+      "id": "react-architecture",
+      "order": 40,
+      "group": "react",
+      "level": "Senior",
+      "title": "React: архитектура",
+      "description": "Композиция, HOC, render props, context, error boundaries, SSR/CSR, роутинг и стили.",
+      "theory": "theory/react-architecture.md",
+      "testSets": [],
+      "rules": [],
+      "promptNotes": [
+        "Test trade-offs and structure, not library names.",
+        "Prefer current patterns: composition and hooks over legacy HOCs when possible."
+      ],
+      "validation": {
+        "cloze": {
+          "optionGroups": []
+        }
+      },
+      "prompts": {}
+    },
+    {
+      "id": "state-management",
+      "order": 10,
+      "group": "state",
+      "level": "Middle",
+      "title": "Состояние и Redux",
+      "description": "Redux/RTK, thunk, saga, selectors, Context, Zustand/MobX и серверное состояние.",
+      "theory": "theory/state-management.md",
+      "testSets": [],
+      "rules": [],
+      "promptNotes": [
+        "Test when global state is justified and which tool fits the problem.",
+        "Prefer Redux Toolkit for modern Redux questions."
+      ],
+      "validation": {
+        "cloze": {
+          "optionGroups": []
+        }
+      },
+      "prompts": {}
+    },
+    {
+      "id": "web-basics",
+      "order": 10,
+      "group": "web",
+      "level": "Middle",
+      "title": "HTTP, браузер и безопасность",
+      "description": "HTTP, CORS, cookies, storage, URL, рендеринг браузера, XSS/CSRF/CSP и авторизация.",
+      "theory": "theory/web-basics.md",
+      "testSets": [],
+      "rules": [],
+      "promptNotes": [
+        "Test security and HTTP behaviour with realistic scenarios.",
+        "Include one question about a concrete vulnerability or CORS preflight."
+      ],
+      "validation": {
+        "cloze": {
+          "optionGroups": []
+        }
+      },
+      "prompts": {}
+    },
+    {
+      "id": "web-performance",
+      "order": 20,
+      "group": "web",
+      "level": "Senior",
+      "title": "Производительность веба",
+      "description": "CDN, кеширование, critical rendering path, изображения, шрифты, Core Web Vitals и PWA.",
+      "theory": "theory/web-performance.md",
+      "testSets": [],
+      "rules": [],
+      "promptNotes": [
+        "Test measurable optimizations and their trade-offs.",
+        "Avoid magic numbers; ask what to measure and why."
+      ],
+      "validation": {
+        "cloze": {
+          "optionGroups": []
+        }
+      },
+      "prompts": {}
+    },
+    {
+      "id": "build-tools",
+      "order": 10,
+      "group": "tooling",
+      "level": "Middle",
+      "title": "Сборка и инструменты",
+      "description": "Webpack, Vite, Babel, ESLint, пакетные менеджеры, модули и tree shaking.",
+      "theory": "theory/build-tools.md",
+      "testSets": [],
+      "rules": [],
+      "promptNotes": [
+        "Test concepts and modern defaults, not version-specific config.",
+        "Prefer Vite for new projects and explain when Webpack is still appropriate."
+      ],
+      "validation": {
+        "cloze": {
+          "optionGroups": []
+        }
+      },
+      "prompts": {}
+    },
+    {
+      "id": "git",
+      "order": 10,
+      "group": "devops",
+      "level": "Junior",
+      "title": "Git",
+      "description": "Команды, ветки, merge/rebase, конфликты, история, удалённые репозитории и stash.",
+      "theory": "theory/git.md",
+      "testSets": [],
+      "rules": [],
+      "promptNotes": [
+        "Test safe history operations and conflict resolution.",
+        "Prefer scenarios over isolated command definitions."
+      ],
+      "validation": {
+        "cloze": {
+          "optionGroups": []
+        }
+      },
+      "prompts": {}
+    },
+    {
+      "id": "docker-cicd",
+      "order": 20,
+      "group": "devops",
+      "level": "Middle",
+      "title": "Docker и CI/CD",
+      "description": "Образы, контейнеры, volumes, networks, Compose, Kubernetes, пайплайны и деплой.",
+      "theory": "theory/docker-cicd.md",
+      "testSets": [],
+      "rules": [],
+      "promptNotes": [
+        "Test reproducible builds and deployment flow.",
+        "Prefer multi-stage builds and current best practices."
+      ],
+      "validation": {
+        "cloze": {
+          "optionGroups": []
+        }
+      },
+      "prompts": {}
+    },
+    {
+      "id": "testing",
+      "order": 10,
+      "group": "engineering",
+      "level": "Middle",
+      "title": "Тестирование",
+      "description": "Jest/Vitest, React Testing Library, unit/integration/e2e, моки и стратегия тестов.",
+      "theory": "theory/testing.md",
+      "testSets": [],
+      "rules": [],
+      "promptNotes": [
+        "Test what to test and how to query the UI, not testing-library API trivia.",
+        "Prefer user-visible behaviour over implementation details."
+      ],
+      "validation": {
+        "cloze": {
+          "optionGroups": []
+        }
+      },
+      "prompts": {}
+    },
+    {
+      "id": "architecture-soft",
+      "order": 20,
+      "group": "engineering",
+      "level": "Senior",
+      "title": "Архитектура и инженерные практики",
+      "description": "SOLID, паттерны, рефакторинг, code review, командные практики и оценка задач.",
+      "theory": "theory/architecture-soft.md",
+      "testSets": [],
+      "rules": [],
+      "promptNotes": [
+        "Test reasoning and trade-offs, not one-line definitions.",
+        "Prefer scenarios where several valid answers need justification."
+      ],
+      "validation": {
+        "cloze": {
+          "optionGroups": []
+        }
+      },
+      "prompts": {}
+    }
+  ]
+}
