@@ -1,6 +1,9 @@
+import { createDefaultSettings } from '@local/features/settings/settings.schema';
+
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { readRemoteFileAt, writeRemoteFile } from './sync.github';
+import { encodeBase64 } from './sync.utils';
 
 const config = {
   branch: 'main',
@@ -21,6 +24,45 @@ describe('GitHub requests', () => {
     await expect(readRemoteFileAt(config, 'main')).resolves.toBeNull();
     expect(fetchMock).toHaveBeenCalledWith(
       expect.stringContaining('/contents/'),
+      expect.objectContaining({ cache: 'no-store' }),
+    );
+  });
+
+  it('reads a large remote file through the blob API', async () => {
+    const file = {
+      schemaVersion: 4,
+      deviceId: 'device',
+      generatedAt: '2026-01-01T00:00:00.000Z',
+      data: {
+        settings: createDefaultSettings(),
+        appearance: { primary: 'teal', theme: 'system' },
+        packs: [],
+        packTestSets: [],
+        packAttempts: [],
+        practiceSessions: [],
+      },
+    };
+    const responses = [
+      {
+        json: async () => ({ content: '', encoding: 'none', sha: 'blob-sha', size: 2_000_000 }),
+        ok: true,
+        status: 200,
+      },
+      {
+        json: async () => ({ content: encodeBase64(JSON.stringify(file)), encoding: 'base64' }),
+        ok: true,
+        status: 200,
+      },
+    ];
+    const fetchMock = vi.fn(async () => responses.shift());
+    vi.stubGlobal('fetch', fetchMock);
+
+    const result = await readRemoteFileAt(config, 'main');
+
+    expect(result?.sha).toBe('blob-sha');
+    expect(result?.file.schemaVersion).toBe(4);
+    expect(fetchMock).toHaveBeenCalledWith(
+      expect.stringContaining('/git/blobs/blob-sha'),
       expect.objectContaining({ cache: 'no-store' }),
     );
   });

@@ -158,11 +158,33 @@ export async function readRemoteFileAt(config: SyncConfig, ref: string): Promise
   }
 
   const payload = (await response.json()) as { content?: string; sha?: string };
-  if (!payload.content || !payload.sha) throw new GitHubError(500, 'GitHub returned an empty file payload');
+  if (!payload.sha) throw new GitHubError(500, 'GitHub returned an empty file payload');
+
+  let content = payload.content;
+  if (!content) {
+    // The contents API omits the body for files over 1 MB; the blob API still
+    // returns it, up to GitHub's 100 MB blob limit.
+    const blobResponse = await fetch(`https://api.github.com/repos/${repoName(config)}/git/blobs/${payload.sha}`, {
+      cache: 'no-store',
+      headers: headers(config.token),
+    });
+
+    if (!blobResponse.ok) {
+      const errorPayload = await blobResponse.json().catch(() => null);
+      throw new GitHubError(blobResponse.status, errorMessage(errorPayload, `GitHub returned ${blobResponse.status}`));
+    }
+
+    const blob = (await blobResponse.json()) as { content?: string; encoding?: string };
+    if (!blob.content || blob.encoding !== 'base64') {
+      throw new GitHubError(500, 'GitHub returned an empty file payload');
+    }
+
+    content = blob.content;
+  }
 
   let raw: unknown;
   try {
-    raw = JSON.parse(decodeBase64(payload.content));
+    raw = JSON.parse(decodeBase64(content));
   } catch {
     throw new GitHubError(422, 'snapshot_incompatible');
   }
