@@ -38,8 +38,9 @@ export default defineConfig(({ command }) => {
   };
   const robotsMetaContent = robotsMeta[environment];
 
-  const sizesBackgroundTransparent = [57, 64, 72, 76, 114, 120, 144, 152, 180, 192, 256, 384, 512];
-  const sizesBackgroundWhite: never[] = [];
+  const sizesBackgroundWhite = [57, 64, 72, 76, 114, 120, 144, 152, 180, 192, 256, 384, 512];
+  const sizesBackgroundTransparent: never[] = [];
+  const sizesManifestWhite = [192, 256, 384, 512];
   const sizesFavicon = [64];
 
   const buildInfoPath = path.resolve(__dirname, VITE_OUTPUT_DIR, 'build-info.txt');
@@ -89,14 +90,14 @@ export default defineConfig(({ command }) => {
             title: VITE_DEFAULT_NAME_SHORT,
             themeColor: VITE_DEFAULT_THEME_COLOR,
             robotsMeta: robotsMetaContent,
-            icon57: `${htmlPublicBasePath}icons/icon-57x57.png`,
-            icon72: `${htmlPublicBasePath}icons/icon-72x72.png`,
-            icon76: `${htmlPublicBasePath}icons/icon-76x76.png`,
-            icon114: `${htmlPublicBasePath}icons/icon-114x114.png`,
-            icon120: `${htmlPublicBasePath}icons/icon-120x120.png`,
-            icon144: `${htmlPublicBasePath}icons/icon-144x144.png`,
-            icon152: `${htmlPublicBasePath}icons/icon-152x152.png`,
-            icon180: `${htmlPublicBasePath}icons/icon-180x180.png`,
+            icon57: `${htmlPublicBasePath}icons/icon-57x57-white.png`,
+            icon72: `${htmlPublicBasePath}icons/icon-72x72-white.png`,
+            icon76: `${htmlPublicBasePath}icons/icon-76x76-white.png`,
+            icon114: `${htmlPublicBasePath}icons/icon-114x114-white.png`,
+            icon120: `${htmlPublicBasePath}icons/icon-120x120-white.png`,
+            icon144: `${htmlPublicBasePath}icons/icon-144x144-white.png`,
+            icon152: `${htmlPublicBasePath}icons/icon-152x152-white.png`,
+            icon180: `${htmlPublicBasePath}icons/icon-180x180-white.png`,
 
             icon64Fav: `${htmlPublicBasePath}icons/icon-64x64-favicon.ico`,
           },
@@ -162,7 +163,7 @@ export default defineConfig(({ command }) => {
           icons: generateManifestIcons({
             path: 'icons',
             prefix: 'icon',
-            sizesBackgroundWhite: [],
+            sizesBackgroundWhite: sizesManifestWhite,
             sizesBackgroundTransparent: sizesBackgroundTransparent,
             sizesFavicon: sizesFavicon,
           }),
