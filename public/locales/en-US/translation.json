@@ -1115,7 +1115,8 @@
   "boundary": {
     "title": "Something went wrong",
     "text": "Try reloading the page. Your tests, cards, and results are stored locally.",
-    "reload": "Reload"
+    "reload": "Reload",
+    "resetCache": "Clear cache and reload"
   },
   "content": {
     "loading": "Loading materials…",

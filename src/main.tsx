@@ -21,6 +21,7 @@ try {
     enabled: env.mode === 'prod',
   });
   swService.setCurrentVersion(env.version ?? null);
+  void swService.refreshIfStale();
 } catch (e) {
   logger.warn('SW init failed', e);
 }

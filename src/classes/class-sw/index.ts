@@ -124,6 +124,41 @@ export class ClassSw {
     }
   }
 
+  /**
+   * After a deployment the cached build can outlive its hashed chunks. Compare
+   * the running version with build-info.txt before the UI starts; if they
+   * differ, drop the stale service worker/caches and load the current build.
+   */
+  async refreshIfStale() {
+    if (!this.valueIsEnabled || !this.valueIsSupported) return false;
+    if (typeof navigator === 'undefined' || !navigator.onLine) return false;
+
+    const remoteBuildTime = await this.readBuildTime().catch(() => null);
+    if (!remoteBuildTime) return false;
+
+    const key = 'openstudia:build-time';
+    try {
+      const knownBuildTime = window.localStorage.getItem(key);
+      if (!knownBuildTime) {
+        window.localStorage.setItem(key, remoteBuildTime);
+        return false;
+      }
+      if (knownBuildTime === remoteBuildTime) return false;
+      // Set the marker before reloading so a broken or slow network cannot
+      // trap the page in a cache-reset loop.
+      window.localStorage.setItem(key, remoteBuildTime);
+    } catch {
+      return false;
+    }
+
+    try {
+      await this.clearServiceWorkerStorage();
+    } finally {
+      window.location.reload();
+    }
+    return true;
+  }
+
   async resetAppCache(options?: IClassSwResetCacheOptions) {
     if (!this.valueIsSupported) {
       this.valueStatus = 'error';
@@ -272,6 +307,27 @@ export class ClassSw {
     const version = versionLine?.slice('version:'.length).trim() ?? null;
 
     return version && version !== this.valueCurrentVersion ? version : null;
+  }
+
+  private async readBuildTime() {
+    const url = new URL(`${env.basePath}build-info.txt`, window.location.origin);
+    url.searchParams.set('sw-build', Date.now().toString());
+
+    const res = await fetch(url, {
+      cache: 'no-store',
+      headers: {
+        'Cache-Control': 'no-cache',
+      },
+    });
+
+    if (!res.ok) return null;
+
+    const text = await res.text();
+    const builtAtLine = text
+      .split('\n')
+      .map((line) => line.trim())
+      .find((line) => line.startsWith('builtAt:'));
+    return builtAtLine?.slice('builtAt:'.length).trim() || null;
   }
 
   private async handleNeedRefresh() {

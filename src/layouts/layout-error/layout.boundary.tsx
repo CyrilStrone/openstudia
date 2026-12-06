@@ -4,10 +4,16 @@ import { logger } from '@local/core/logger';
 import React, { Component } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { clearAppCache, isChunkLoadError, recoverFromStaleCache } from './layout.recovery';
 import type { ILayoutErrorBoundary, ILayoutErrorBoundaryState } from './layout.types';
 
 function ErrorFallback({ error, onReload }: { error: Error | null; onReload: () => void }) {
   const { t } = useTranslation('translation', { keyPrefix: 'boundary' });
+
+  const resetCache = async () => {
+    await clearAppCache();
+    window.location.reload();
+  };
 
   return (
     <main className='flex min-h-screen items-center justify-center bg-background p-6'>
@@ -22,9 +28,12 @@ function ErrorFallback({ error, onReload }: { error: Error | null; onReload: () 
             {error.message}
           </pre>
         )}
-        <Button className='mt-6' onClick={onReload}>
-          {t('reload')}
-        </Button>
+        <div className='mt-6 flex flex-wrap justify-center gap-2'>
+          <Button onClick={onReload}>{t('reload')}</Button>
+          <Button onClick={() => void resetCache()} variant='outline'>
+            {t('resetCache')}
+          </Button>
+        </div>
       </div>
     </main>
   );
@@ -42,6 +51,7 @@ export class LayoutErrorBoundary extends Component<ILayoutErrorBoundary, ILayout
 
   componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
     logger.error('ErrorBoundary caught an error', error, errorInfo);
+    if (isChunkLoadError(error)) void recoverFromStaleCache();
   }
 
   render() {
