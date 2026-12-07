@@ -20,7 +20,7 @@ import { useTranslation } from 'react-i18next';
 
 const MODES = ['test', 'cards', 'theory-review'] as const;
 
-type CatalogSort = 'program' | 'due';
+type CatalogView = 'all' | 'due';
 
 export function PageCatalog() {
   const { t } = useTranslation('translation', { keyPrefix: 'catalog' });
@@ -29,7 +29,7 @@ export function PageCatalog() {
   const { data: testSetRows } = useLiveQuery((q) => q.from({ testSet: packTestSets }));
   const { data: attemptRows } = useLiveQuery((q) => q.from({ attempt: packAttempts }));
   const [query, setQuery] = useState('');
-  const [sort, setSort] = useState<CatalogSort>('program');
+  const [view, setView] = useState<CatalogView>('all');
 
   const groups = useMemo(() => [...(activePack?.config.groups ?? [])].sort((a, b) => a.order - b.order), [activePack]);
 
@@ -43,10 +43,24 @@ export function PageCatalog() {
     [activePack?.id, testSetRows],
   );
 
+  const progressByEntry = useMemo(
+    () =>
+      new Map(
+        (activePack?.config.catalog ?? []).map((entry) => [entry.id, selectTopicProgress(attempts, sets, entry.id)]),
+      ),
+    [activePack, attempts, sets],
+  );
+
+  const dueCount = useMemo(
+    () => (activePack?.config.catalog ?? []).filter((entry) => progressByEntry.get(entry.id)?.due).length,
+    [activePack, progressByEntry],
+  );
+
   const entries = useMemo(() => {
     const normalized = query.trim().toLowerCase();
 
     return (activePack?.config.catalog ?? []).filter((entry) => {
+      if (view === 'due' && !progressByEntry.get(entry.id)?.due) return false;
       if (!normalized) return true;
       return (
         entry.title.toLowerCase().includes(normalized) ||
@@ -54,32 +68,22 @@ export function PageCatalog() {
         entry.id.toLowerCase().includes(normalized)
       );
     });
-  }, [activePack, query]);
-
-  const progressByEntry = useMemo(
-    () => new Map(entries.map((entry) => [entry.id, selectTopicProgress(attempts, sets, entry.id)])),
-    [attempts, entries, sets],
-  );
+  }, [activePack, progressByEntry, query, view]);
 
   const orderedEntries = useMemo(() => {
     const groupOrder = new Map(groups.map((group, index) => [group.id, index]));
 
     return [...entries].sort((a, b) => {
-      if (sort === 'due') {
-        const aProgress = progressByEntry.get(a.id);
-        const bProgress = progressByEntry.get(b.id);
-
-        if (Boolean(aProgress?.due) !== Boolean(bProgress?.due)) return aProgress?.due ? -1 : 1;
-
-        const aMastery = aProgress?.mastery ?? Number.POSITIVE_INFINITY;
-        const bMastery = bProgress?.mastery ?? Number.POSITIVE_INFINITY;
-        if (aMastery !== bMastery) return aMastery - bMastery;
+      if (view === 'due') {
+        const aDue = progressByEntry.get(a.id)?.nextReviewAt ?? '';
+        const bDue = progressByEntry.get(b.id)?.nextReviewAt ?? '';
+        if (aDue !== bDue) return aDue.localeCompare(bDue);
       }
 
       const group = (groupOrder.get(a.group) ?? 0) - (groupOrder.get(b.group) ?? 0);
       return group || a.order - b.order || a.title.localeCompare(b.title, 'ru');
     });
-  }, [entries, groups, progressByEntry, sort]);
+  }, [entries, groups, progressByEntry, view]);
 
   if (!activePack) {
     return null;
@@ -102,31 +106,41 @@ export function PageCatalog() {
             value={query}
           />
         </div>
-        <fieldset aria-label={t('sort.label')} className='flex shrink-0 gap-2 border-0 p-0'>
+        <fieldset aria-label={t('view.label')} className='flex shrink-0 gap-2 border-0 p-0'>
           <Button
-            aria-pressed={sort === 'program'}
-            onClick={() => setSort('program')}
+            aria-pressed={view === 'all'}
+            onClick={() => setView('all')}
             size='sm'
             type='button'
-            variant={sort === 'program' ? 'default' : 'outline'}
+            variant={view === 'all' ? 'default' : 'outline'}
           >
-            {t('sort.program')}
+            {t('view.all')}
           </Button>
           <Button
-            aria-pressed={sort === 'due'}
-            onClick={() => setSort('due')}
+            aria-pressed={view === 'due'}
+            onClick={() => setView('due')}
             size='sm'
             type='button'
-            variant={sort === 'due' ? 'default' : 'outline'}
+            variant={view === 'due' ? 'default' : 'outline'}
           >
-            {t('sort.due')}
+            {t('view.due', { count: dueCount })}
           </Button>
         </fieldset>
       </div>
 
       {visibleGroups.length === 0 ? (
         <Card>
-          <CardContent className='py-12 text-center text-sm text-muted-foreground'>{t('empty')}</CardContent>
+          <CardContent className='flex flex-col items-center gap-2 py-12 text-center'>
+            <p className='text-sm font-medium'>{view === 'due' && dueCount === 0 ? t('view.empty') : t('empty')}</p>
+            {view === 'due' && dueCount === 0 && (
+              <>
+                <p className='text-xs text-muted-foreground'>{t('view.emptyHint')}</p>
+                <Button onClick={() => setView('all')} size='sm' type='button' variant='outline'>
+                  {t('view.showAll')}
+                </Button>
+              </>
+            )}
+          </CardContent>
         </Card>
       ) : (
         <div className='space-y-8'>

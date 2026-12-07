@@ -1141,10 +1141,13 @@
     "reviewDate": "Review: {{date}}",
     "attemptsCount": "Attempts: {{count}}",
     "setsCount": "Sets: {{count}}",
-    "sort": {
-      "label": "Topic sorting",
-      "program": "By program",
-      "due": "Due first"
+    "view": {
+      "label": "Catalog view",
+      "all": "By program",
+      "due": "Due: {{count}}",
+      "empty": "No topics due for review",
+      "emptyHint": "A topic appears here when its review date arrives.",
+      "showAll": "Show all topics"
     },
     "status": {
       "new": "Not started",
