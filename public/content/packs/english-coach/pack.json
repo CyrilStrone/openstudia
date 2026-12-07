@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "id": "english-coach",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "title": "English Coach",
   "description": "Английская грамматика по уровням A1–B1.",
   "language": "en",
@@ -780,6 +780,124 @@
         "test": "Do not offer four interchangeable frequency adverbs as options.",
         "cards": "Keep frequency-adverb cards short and make the context decisive.",
         "theoryReview": "Check that the learner understands the scale and placement, not just word choice."
+      }
+    },
+    {
+      "id": "question-words",
+      "order": 90,
+      "title": "Question Words (what, where, when, who, why, how)",
+      "description": "Вопросительные слова и порядок слов в открытом вопросе: what, where, when, who, why, how и сочетания с how.",
+      "rules": [
+        {
+          "id": "question-word-order",
+          "name": "question word + auxiliary",
+          "summary": "An open question starts with the question word and keeps the normal question order after it.",
+          "keyPoints": [
+            "question word + auxiliary + subject + verb",
+            "What do you do at the weekend?",
+            "Where does she work?",
+            "be and can need no do: Where is he? What can you do?",
+            "past: When did they arrive?"
+          ],
+          "examples": [
+            "What do you do at the weekend?",
+            "Where does she live?",
+            "When did they arrive?",
+            "Why are you late?"
+          ]
+        },
+        {
+          "id": "who-subject-object",
+          "name": "who: subject or object",
+          "summary": "When who is the subject, there is no auxiliary; when who is the object, use do or did.",
+          "keyPoints": [
+            "subject: Who called you?",
+            "object: Who did you call?",
+            "Who lives here? has no do",
+            "preposition at the end: Who are you waiting for?"
+          ],
+          "examples": [
+            "Who called you?",
+            "Who did you call?",
+            "Who lives in this house?",
+            "Who are you waiting for?"
+          ]
+        },
+        {
+          "id": "how-phrases",
+          "name": "how + much, many, old, often",
+          "summary": "How combines with other words to ask about quantity, age, frequency, duration and distance.",
+          "keyPoints": [
+            "how much + uncountable noun or price",
+            "how many + countable plural",
+            "how old, how often, how long, how far",
+            "How are you? asks about feelings, not a procedure"
+          ],
+          "examples": [
+            "How much is this bag?",
+            "How many books do you have?",
+            "How old is your brother?",
+            "How often do you play tennis?"
+          ]
+        },
+        {
+          "id": "what-which",
+          "name": "what and which",
+          "summary": "What asks about an open choice; which asks about a limited set of options.",
+          "keyPoints": [
+            "what = many possible answers",
+            "which = a small known set",
+            "What colour is your car?",
+            "Which bus goes to the centre: 5 or 7?"
+          ],
+          "examples": [
+            "What music do you like?",
+            "What time does the film start?",
+            "Which bus goes to the centre: 5 or 7?",
+            "Which of these books is yours?"
+          ]
+        },
+        {
+          "id": "question-prepositions",
+          "name": "prepositions at the end",
+          "summary": "In everyday questions the preposition often stays at the end, and it must not be dropped.",
+          "keyPoints": [
+            "Where are you from?",
+            "What are you looking at?",
+            "Who are you waiting for?",
+            "do not drop the preposition"
+          ],
+          "examples": [
+            "Where are you from?",
+            "What are you looking at?",
+            "Who are you waiting for?",
+            "What are you talking about?"
+          ]
+        }
+      ],
+      "validation": {
+        "cloze": {
+          "optionGroups": []
+        }
+      },
+      "theory": "theory/question-words.ru-RU.md",
+      "testSets": [],
+      "promptNotes": [
+        "Give the answer or a clear context so exactly one question word fits: Where ___ you live? — In Moscow.",
+        "Blank only the question word; keep the auxiliary visible unless the task tests word order.",
+        "Test do/does/did, be and can after the question word.",
+        "Include who as a subject (Who called you?) and as an object (Who did you call?).",
+        "Cover how much, how many, how old and how often.",
+        "Distractors must be wrong for the given answer, not just less natural.",
+        "Do not use whose or whom as target answers at A1.",
+        "Use short A1 sentences and everyday topics: home, school, work, food, weekend."
+      ],
+      "group": "A1",
+      "prompts": {
+        "generation": "Every question-word blank needs a decisive answer or context that rules out the other question words. Never create a blank where two question words are both correct, such as 'What/How do you spell your name?'. If a context cannot select exactly one word, use a word-order or open-response task instead.",
+        "test": "Offer four different question words, and make only one of them match the answer.",
+        "cards": "Keep each card to one question word and one short, clear answer.",
+        "theoryReview": "Check word order and who as subject vs object, not only the choice of question word."
       }
     },
     {
