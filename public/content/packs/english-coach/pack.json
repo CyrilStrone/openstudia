@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "id": "english-coach",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "title": "English Coach",
   "description": "Английская грамматика по уровням A1–B1.",
   "language": "en",
@@ -1809,6 +1809,128 @@
         "Test must be / must have for confident deduction: He must be tired; She must have left.",
         "Do not add to or -s after must, and do not use don't must.",
         "Contrast mustn't (prohibition) with don't have to (no obligation)."
+      ],
+      "validation": {
+        "cloze": {
+          "optionGroups": []
+        }
+      },
+      "group": "B1",
+      "prompts": {}
+    },
+    {
+      "id": "word-formation",
+      "order": 70,
+      "title": "Word formation (suffixes and prefixes)",
+      "description": "Суффиксы и приставки: как из одной основы получить существительное, прилагательное, наречие или антоним.",
+      "rules": [
+        {
+          "id": "noun-suffixes",
+          "name": "noun suffixes",
+          "summary": "Form nouns from adjectives and verbs with -ness, -ity, -ment, -tion and -sion.",
+          "keyPoints": [
+            "adjective + -ness: happy → happiness",
+            "adjective + -ity: possible → possibility",
+            "verb + -ment: develop → development",
+            "verb + -tion / -sion: inform → information, decide → decision",
+            "spelling: -y after a consonant becomes -i"
+          ],
+          "examples": [
+            "Her kindness surprised everyone.",
+            "We need more information about the course.",
+            "The development of the city was slow.",
+            "Darkness comes early in winter."
+          ]
+        },
+        {
+          "id": "person-suffixes",
+          "name": "people and things",
+          "summary": "Use -er, -or and -ist for a person or a thing that does the action.",
+          "keyPoints": [
+            "verb + -er: teach → teacher",
+            "verb + -or: act → actor, visit → visitor",
+            "noun + -ist: art → artist, science → scientist",
+            "-er can also name an object: cooker, printer",
+            "cook = a person, cooker = the appliance"
+          ],
+          "examples": [
+            "She is a teacher at a local school.",
+            "He is a famous actor.",
+            "My sister is a scientist.",
+            "We bought a new cooker for the kitchen."
+          ]
+        },
+        {
+          "id": "adjective-suffixes",
+          "name": "adjective suffixes",
+          "summary": "Use -ful, -less, -y, -ous, -able, -ive, -al and -ic to form adjectives.",
+          "keyPoints": [
+            "-ful = full of: useful, careful",
+            "-less = without: useless, careless",
+            "noun + -y: sun → sunny, health → healthy",
+            "noun + -ous: danger → dangerous",
+            "verb + -able: read → readable",
+            "-ful has one l: beautiful, helpful"
+          ],
+          "examples": [
+            "This app is very useful.",
+            "It was a careless mistake.",
+            "The weather is sunny today.",
+            "Climbing without a rope is dangerous."
+          ]
+        },
+        {
+          "id": "adverbs-ly",
+          "name": "adverbs in -ly",
+          "summary": "Add -ly to an adjective to say how something happens, with fixed spelling changes and irregular forms.",
+          "keyPoints": [
+            "adjective + -ly: quick → quickly",
+            "-y after a consonant → -ily: happy → happily",
+            "-le → -ly: simple → simply",
+            "-ic → -ically: basic → basically",
+            "good → well; fast and hard do not change",
+            "hardly = almost not, not the adverb of hard"
+          ],
+          "examples": [
+            "She speaks English very well.",
+            "He drives carefully.",
+            "They solved the task easily.",
+            "I hardly know him."
+          ]
+        },
+        {
+          "id": "prefixes",
+          "name": "prefixes",
+          "summary": "Prefixes do not change the part of speech; they change the meaning, often to the opposite.",
+          "keyPoints": [
+            "un- is the most common negative prefix",
+            "im- before p, b, m: impossible, impolite",
+            "il- before l, ir- before r: illegal, irregular",
+            "dis- = not or the opposite: disagree, dishonest",
+            "re- = again, over- = too much, under- = too little",
+            "mis- = wrongly: misunderstand, misspell"
+          ],
+          "examples": [
+            "It is impossible to finish today.",
+            "He is dishonest about his results.",
+            "Please rewrite the last paragraph.",
+            "I often misspell this word."
+          ]
+        }
+      ],
+      "theory": "theory/word-formation.ru-RU.md",
+      "testSets": [],
+      "promptNotes": [
+        "Give the base word in brackets and ask for the correct derivative: Her ___ (kind) surprised everyone.",
+        "Decide the part of speech from the sentence first, then test the suffix.",
+        "Cover -ness, -ful, -less, -ly, -er/-or and -y across the whole test.",
+        "Require exactly one correct derivative for every blank; do not use bases that accept two different suffixes with the same meaning in context.",
+        "Use a base word only when the expected derivative is predictable from the rule; avoid irregular pairs such as able → ability unless the theory lists them.",
+        "Test spelling traps: happiness, beautiful (one l), truly, basically, sunny, runner, writer.",
+        "Include contrasts: hard vs hardly, good vs well, friendly as an adjective, cook vs cooker.",
+        "Test negative prefixes un-, im-, il-, ir- and dis- with common words from the theory.",
+        "Accept a bare word in short answers only when the prompt clearly asks for the derivative form.",
+        "Use A2–B1 vocabulary and explain the word formation in the explanation field."
       ],
       "validation": {
         "cloze": {
