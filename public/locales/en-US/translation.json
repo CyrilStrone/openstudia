@@ -983,8 +983,7 @@
     "title": "Progress",
     "subtitle": "Topic mastery, results by mode, and recent attempts.",
     "mastery": "Mastery",
-    "masteryHint": "Average across topics; a topic uses its latest attempt",
-    "topicMasteryHint": "Score of the topic's latest completed attempt.",
+    "masteryHint": "Average across all topics, untried topics count as 0%",
     "studied": "Topics studied",
     "studiedHint": "Topics with at least one attempt",
     "overall": "Average attempt score",
@@ -996,10 +995,6 @@
     "dueCount": "Due for review: {{count}}",
     "dueAction": "Review",
     "reviewDate": "Review: {{date}}",
-    "topics": "Topics",
-    "topicsHint": "Due topics first, then weak ones. Open a topic to launch any mode.",
-    "searchTopics": "Search topics",
-    "noTopicsFound": "No topics found.",
     "attempts": "Test history",
     "attemptsHint": "All completed tests",
     "testsHistory": {
@@ -1022,7 +1017,6 @@
       "notFound": "Deck not found",
       "notFoundText": "This session is no longer in local storage."
     },
-    "showMore": "Show more",
     "actions": {
       "test": "Take a test",
       "cards": "Cards",
@@ -1041,7 +1035,6 @@
     "noDataText": "Generate and take your first test to see your topic mastery.",
     "noAttempts": "No attempts yet.",
     "best": "Best result",
-    "last": "Last",
     "nextReview": "Review",
     "lastAttempt": "Last attempt",
     "attemptsCount": "Attempts: {{count}}",
@@ -1068,13 +1061,6 @@
         "allDone": "All sections completed"
       }
     },
-    "viewTopic": "Open topic",
-    "new": "Not started",
-    "needs_review": "Needs review",
-    "developing": "Developing",
-    "good": "Good",
-    "strong": "Strong",
-    "mastered": "Mastered",
     "attemptTitle": "Attempt",
     "attemptNotFound": "Attempt not found",
     "scoreBreakdown": "Score breakdown",
@@ -1096,7 +1082,6 @@
     "modesTitle": "Modes",
     "modesHint": "Average score and volume for each mode.",
     "setsCount": "Sets: {{count}}",
-    "noSetsHint": "No sets yet — generate or add one on the topic page.",
     "emptyHint": "Take your first test on any topic to see mastery here.",
     "startNow": "Open catalog",
     "testSets": "Test sets",
@@ -1150,6 +1135,25 @@
     "open": "Open",
     "theory": "Theory",
     "last": "Last: {{value}}% · {{date}}",
+    "mastery": "Mastery",
+    "due": "Review due",
+    "dueAction": "Review",
+    "reviewDate": "Review: {{date}}",
+    "attemptsCount": "Attempts: {{count}}",
+    "setsCount": "Sets: {{count}}",
+    "sort": {
+      "label": "Topic sorting",
+      "program": "By program",
+      "due": "Due first"
+    },
+    "status": {
+      "new": "Not started",
+      "needs_review": "Needs review",
+      "developing": "Developing",
+      "good": "Good",
+      "strong": "Strong",
+      "mastered": "Mastered"
+    },
     "modeHints": {
       "test": "Full task set",
       "cards": "Quick review",
