@@ -135,14 +135,14 @@ ${
     ? `Write an essay task:
 - "title": a short task title in ${languageName(input.explanationLanguage)}.
 - "prompt": the essay question and requirements in ${languageName(input.explanationLanguage)}. The learner writes the essay in ${languageName(input.taskLanguage)}.
-- "rubric": 4-6 concrete criteria in ${languageName(input.explanationLanguage)}: task response, structure and coherence, vocabulary, and the selected grammar topics. The essay must be at least ${input.minWords} words.
+- "rubric": a numbered list with one concrete criterion per line ("1. ...", "2. ..."), 4-6 items in ${languageName(input.explanationLanguage)}: task response, structure and coherence, vocabulary, and the selected grammar topics. The essay must be at least ${input.minWords} words.
 Do not include a model essay.`
     : `Write a translation task:
 - "title": a short task title in ${languageName(input.explanationLanguage)}.
 - "prompt": short instructions in ${languageName(input.explanationLanguage)}. The learner translates into ${languageName(target)}.
 - "source": exactly ${input.sentenceCount} numbered sentences in ${languageName(source)} that practise the selected topics.
 - "reference": the same ${input.sentenceCount} numbered sentences translated naturally into ${languageName(target)}.
-- "rubric": concrete criteria in ${languageName(input.explanationLanguage)}: meaning, the selected grammar topics, natural wording, and spelling. Do not require a word-for-word match with the reference.`
+- "rubric": a numbered list with one concrete criterion per line ("1. ...", "2. ...") in ${languageName(input.explanationLanguage)}: meaning, the selected grammar topics, natural wording, and spelling. Do not require a word-for-word match with the reference.`
 }
 
 Return only a JSON object with "title", "prompt", "rubric"${input.kind === 'translation' ? ', "source", "reference"' : ''}.`;

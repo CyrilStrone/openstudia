@@ -5,6 +5,7 @@ import { Button } from '@local/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@local/components/ui/card';
 import { Textarea } from '@local/components/ui/textarea';
 import { type AiErrorCode, AiServiceError, asAiErrorCode } from '@local/features/ai/ai.errors';
+import { rubricPoints } from '@local/features/practice/practice.rubric';
 import { evaluatePractice } from '@local/features/practice/practice-ai';
 import { isApiKeyRequired, toProviderConfig } from '@local/features/settings/settings.utils';
 import { readApiKey } from '@local/features/storage/api-key';
@@ -61,6 +62,7 @@ export function PagePracticeSession() {
     .map((id) => activePack.config.catalog.find((entry) => entry.id === id))
     .filter((entry) => entry !== undefined);
   const words = answer.trim() ? answer.trim().split(/\s+/).length : 0;
+  const rubric = rubricPoints(session.rubric);
   const submitted = Boolean(session.evaluation);
   const canSubmit = providerReady && !grading && !submitted && answer.trim().length > 0;
 
@@ -163,9 +165,15 @@ export function PagePracticeSession() {
                 {session.minWords > 0 ? ` / ${session.minWords}` : ''}
               </span>
             </div>
-            <p className='text-xs leading-5 text-muted-foreground'>{session.rubric}</p>
+            <div className='rounded-xl border bg-muted/20 p-4'>
+              <p className='text-sm font-medium'>{t('session.rubricTitle')}</p>
+              <ol className='mt-2 list-decimal space-y-1.5 pl-5 text-sm leading-6 text-muted-foreground'>
+                {rubric.map((point, index) => (
+                  <li key={`${index}-${point}`}>{point}</li>
+                ))}
+              </ol>
+            </div>
           </div>
-
           {error && <AiErrorNotice code={error} />}
 
           {!providerReady && !submitted && <AiErrorNotice code='missing_config' title={tCommon('aiNotConfigured')} />}
