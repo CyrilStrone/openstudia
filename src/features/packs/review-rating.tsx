@@ -32,6 +32,21 @@ export function ReviewRatingPanel({
   const previous = latestReviewForEntry(attempts, attempt.entryId, attempt.id);
   const firstToday = isFirstReviewToday(attempts, attempt.entryId, now, attempt.id);
 
+  if (!firstToday) {
+    return (
+      <div className='space-y-1 rounded-xl border bg-muted/25 p-3'>
+        <p className='text-sm font-medium'>{t('extra')}</p>
+        {previous && (
+          <p className='text-xs text-muted-foreground'>
+            {t('next', {
+              date: formatDate(previous.dueAt, i18n.language, { dateStyle: 'medium' }),
+            })}
+          </p>
+        )}
+      </div>
+    );
+  }
+
   const rate = async (rating: ReviewRating) => {
     if (saving) return;
 
@@ -90,8 +105,6 @@ export function ReviewRatingPanel({
           );
         })}
       </div>
-
-      {!firstToday && <p className='text-xs leading-5 text-muted-foreground'>{t('extra')}</p>}
     </div>
   );
 }
