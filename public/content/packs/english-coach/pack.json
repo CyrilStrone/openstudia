@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "id": "english-coach",
-  "version": "1.9.0",
+  "version": "1.9.1",
   "title": "English Coach",
   "description": "Английская грамматика по уровням A1–B1.",
   "language": "en",
@@ -785,7 +785,7 @@
     {
       "id": "question-words",
       "order": 90,
-      "title": "Question Words (what, where, when, who, why, how)",
+      "title": "Question Words",
       "description": "Вопросительные слова и порядок слов в открытом вопросе: what, where, when, who, why, how и сочетания с how.",
       "rules": [
         {

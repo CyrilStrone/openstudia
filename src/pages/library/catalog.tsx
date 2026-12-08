@@ -10,15 +10,13 @@ import { groupTitle, selectCurrentAttempts, selectTopicProgress } from '@local/f
 import { MiniTrend, TOPIC_STATUS_VARIANT, topicStatus } from '@local/features/packs/topic-progress';
 import { useStorage } from '@local/features/storage/storage.provider';
 import { useSubject } from '@local/features/subjects/subject.provider';
-import { formatDate } from '@local/lib/utils';
+import { cn, formatDate } from '@local/lib/utils';
 
 import { useLiveQuery } from '@tanstack/react-db';
 import { Link } from '@tanstack/react-router';
 import { BookOpen, ChevronRight, LibraryBig, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-
-const MODES = ['test', 'cards', 'theory-review'] as const;
 
 type CatalogView = 'all' | 'due';
 
@@ -155,7 +153,7 @@ export function PageCatalog() {
                   <Badge variant='outline'>{groupEntries.length}</Badge>
                 </div>
 
-                <div className='grid auto-rows-fr gap-4 sm:grid-cols-2'>
+                <div className='grid gap-4 sm:grid-cols-2'>
                   {groupEntries.map((entry) => {
                     const progress = progressByEntry.get(entry.id);
 
@@ -174,87 +172,97 @@ export function PageCatalog() {
 function TopicCard({ entry, progress }: { entry: PackCatalogEntry; progress: TopicProgress }) {
   const { t, i18n } = useTranslation('translation', { keyPrefix: 'catalog' });
   const status = topicStatus(progress.mastery);
-  const counts = MODES.map((mode) => ({
-    count: progress.sets.filter((set) => set.data.mode === mode).length,
-    mode,
-  })).filter((item) => item.count > 0);
 
   return (
-    <Card className='flex h-full min-w-0 flex-col gap-4 p-5'>
+    <Card
+      className={cn(
+        'flex h-full min-w-0 flex-col gap-4 p-5 transition-shadow hover:shadow-md',
+        progress.due && 'border-warning/40',
+      )}
+    >
       <CardHeader className='gap-2'>
         <div className='flex items-start justify-between gap-3'>
-          <CardTitle className='min-w-0 text-lg leading-snug'>{entry.title}</CardTitle>
-          <div className='flex shrink-0 flex-wrap justify-end gap-1.5'>
-            {progress.due && <Badge variant='warning'>{t('due')}</Badge>}
-            <Badge variant={TOPIC_STATUS_VARIANT[status]}>{t(`status.${status}`)}</Badge>
-          </div>
+          <CardTitle className='line-clamp-2 text-lg leading-6 sm:min-h-12' title={entry.title}>
+            {entry.title}
+          </CardTitle>
+          <Badge className='mt-0.5' variant={TOPIC_STATUS_VARIANT[status]}>
+            {t(`status.${status}`)}
+          </Badge>
         </div>
-        <CardDescription className='line-clamp-2 leading-6'>{entry.description}</CardDescription>
+        <CardDescription className='line-clamp-2 leading-6 sm:min-h-12'>{entry.description}</CardDescription>
       </CardHeader>
 
-      <CardContent className='mt-auto space-y-3'>
+      <CardContent className='flex flex-1 flex-col gap-3'>
         <div className='space-y-1.5'>
-          <div className='flex items-baseline justify-between gap-2'>
+          <div className='flex items-center justify-between gap-3'>
             <span className='text-[11px] font-medium tracking-wide text-muted-foreground uppercase'>
               {t('mastery')}
             </span>
-            <span className='text-lg leading-none font-semibold tabular-nums' title={t('topicMasteryHint')}>
-              {progress.mastery === null ? '—' : `${progress.mastery}%`}
-            </span>
+            <div className='flex items-center gap-3'>
+              {progress.trend.length > 0 && <MiniTrend scores={progress.trend} />}
+              <span className='text-lg leading-none font-semibold tabular-nums' title={t('topicMasteryHint')}>
+                {progress.mastery === null ? '—' : `${progress.mastery}%`}
+              </span>
+            </div>
           </div>
           <Progress className='h-1.5' value={progress.mastery ?? 0} />
         </div>
 
-        <div className='flex items-end justify-between gap-4'>
-          <div className='min-w-0 space-y-1 text-xs text-muted-foreground'>
-            <p>
-              {t('attemptsCount', { count: progress.attempts.length })} ·{' '}
-              {t('setsCount', { count: progress.sets.length })}
-            </p>
-            {counts.length > 0 && (
-              <p>{counts.map(({ count, mode }) => `${t(`modes.${mode}`)} ${count}`).join(' · ')}</p>
-            )}
-            {progress.last && (
-              <p className='font-medium text-foreground'>
-                {t('last', {
-                  value: progress.last.score,
-                  date: formatDate(progress.last.completedAt, i18n.language, { dateStyle: 'medium' }),
-                })}
-              </p>
-            )}
-            {progress.nextReviewAt && (
+        <div className='space-y-1 text-xs text-muted-foreground'>
+          {progress.attempts.length > 0 || progress.sets.length > 0 ? (
+            <>
               <p>
-                {t('reviewDate', {
-                  date: formatDate(progress.nextReviewAt, i18n.language, { dateStyle: 'medium' }),
-                })}
+                {t('attemptsCount', { count: progress.attempts.length })} ·{' '}
+                {t('setsCount', { count: progress.sets.length })}
               </p>
-            )}
-          </div>
-          <MiniTrend scores={progress.trend} />
+              <p className={progress.last ? 'font-medium text-foreground' : undefined}>
+                {progress.last
+                  ? t('last', {
+                      value: progress.last.score,
+                      date: formatDate(progress.last.completedAt, i18n.language, { dateStyle: 'medium' }),
+                    })
+                  : t('lastEmpty')}
+              </p>
+              <p>
+                {progress.due && progress.nextReviewAt ? (
+                  <span className='inline-flex flex-wrap items-center gap-1.5'>
+                    <Link
+                      className='rounded-full border border-warning/40 bg-warning/10 px-2 py-0.5 font-medium text-warning transition-colors hover:bg-warning/20'
+                      params={{ entryId: entry.id }}
+                      search={{ type: 'cards' }}
+                      to='/catalog/$entryId'
+                    >
+                      {t('dueAction')}
+                    </Link>
+                    <span>{formatDate(progress.nextReviewAt, i18n.language, { dateStyle: 'medium' })}</span>
+                  </span>
+                ) : progress.nextReviewAt ? (
+                  t('reviewDate', {
+                    date: formatDate(progress.nextReviewAt, i18n.language, { dateStyle: 'medium' }),
+                  })
+                ) : (
+                  t('noReview')
+                )}
+              </p>
+            </>
+          ) : (
+            <p>{t('noActivity')}</p>
+          )}
         </div>
 
-        <div className='space-y-2'>
-          {progress.due && (
-            <Button asChild className='w-full' size='sm'>
-              <Link params={{ entryId: entry.id }} search={{ type: 'cards' }} to='/catalog/$entryId'>
-                {t('dueAction')}
-              </Link>
-            </Button>
-          )}
-          <div className='grid grid-cols-2 gap-2'>
-            <Button asChild size='sm' variant={progress.due ? 'outline' : 'default'}>
-              <Link params={{ entryId: entry.id }} to='/catalog/$entryId'>
-                {t('open')}
-                <ChevronRight />
-              </Link>
-            </Button>
-            <Button asChild size='sm' variant='outline'>
-              <Link params={{ entryId: entry.id }} to='/theory/$entryId'>
-                <BookOpen />
-                {t('theory')}
-              </Link>
-            </Button>
-          </div>
+        <div className='mt-auto grid grid-cols-2 gap-2'>
+          <Button asChild size='sm'>
+            <Link params={{ entryId: entry.id }} to='/catalog/$entryId'>
+              {t('open')}
+              <ChevronRight />
+            </Link>
+          </Button>
+          <Button asChild size='sm' variant='outline'>
+            <Link params={{ entryId: entry.id }} to='/theory/$entryId'>
+              <BookOpen />
+              {t('theory')}
+            </Link>
+          </Button>
         </div>
       </CardContent>
     </Card>
