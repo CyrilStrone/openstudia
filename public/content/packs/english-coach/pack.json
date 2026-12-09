@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "id": "english-coach",
-  "version": "1.9.1",
+  "version": "1.11.0",
   "title": "English Coach",
   "description": "Английская грамматика по уровням A1–B1.",
   "language": "en",
@@ -1394,6 +1394,1441 @@
       },
       "group": "A2",
       "prompts": {}
+    },
+    {
+      "id": "can-cant",
+      "order": 60,
+      "title": "Can / Can't",
+      "description": "Умение, возможность и разрешение: can, can't, вопросы, короткие ответы и разница с could.",
+      "rules": [
+        {
+          "id": "can-forms",
+          "name": "can / can't",
+          "summary": "Use can + base verb for ability and possibility; can't is the negative, and there is no -s and no do.",
+          "keyPoints": [
+            "can + V1, no to",
+            "he / she / it can, no -s",
+            "can't = cannot",
+            "no do / does with can"
+          ],
+          "examples": [
+            "She can speak three languages.",
+            "I can't drive.",
+            "He can play the guitar.",
+            "They can't come today."
+          ]
+        },
+        {
+          "id": "can-permission",
+          "name": "permission and requests",
+          "summary": "Can I ...? asks for permission; Can you ...? makes a request.",
+          "keyPoints": [
+            "Can I + V1? = permission",
+            "Can you + V1? = request",
+            "could is more polite",
+            "Yes, you can. / No, you can't."
+          ],
+          "examples": [
+            "Can I open the window?",
+            "Can you help me, please?",
+            "Can I use your phone?",
+            "Can you wait a minute?"
+          ]
+        },
+        {
+          "id": "can-questions",
+          "name": "questions and short answers",
+          "summary": "Questions put can before the subject, and short answers repeat can or can't.",
+          "keyPoints": [
+            "Can + subject + V1?",
+            "Yes, I can. / No, I can't.",
+            "What can you do?",
+            "no auxiliary do"
+          ],
+          "examples": [
+            "Can you swim?",
+            "Can she come with us?",
+            "Yes, I can. / No, she can't.",
+            "What can you cook?"
+          ]
+        },
+        {
+          "id": "can-vs-could",
+          "name": "can vs could",
+          "summary": "Use can for the present and could for past ability or a more polite request.",
+          "keyPoints": [
+            "now: I can swim",
+            "past ability: I could swim at five",
+            "polite request: Could you help me?",
+            "could is not the past of can in requests"
+          ],
+          "examples": [
+            "I can swim now, but I couldn't swim at four.",
+            "She could read when she was five.",
+            "Could you open the door, please?",
+            "We couldn't find the keys."
+          ]
+        }
+      ],
+      "theory": "theory/can-cant.ru-RU.md",
+      "testSets": [],
+      "promptNotes": [
+        "Test can and can't with the base verb only: She can swim, not She cans swim or She can to swim.",
+        "Include ability, permission (Can I ...?) and requests (Can you ...?).",
+        "Use questions and short answers: Can you drive? Yes, I can. / No, I can't.",
+        "Forbid do/does with can: never 'Do you can swim?'.",
+        "Contrast present can with past could: I can swim now, but I couldn't swim at four.",
+        "Test could for polite requests: Could you help me?",
+        "Distractors must be clearly wrong in the sentence, not just less natural.",
+        "Use short A2 sentences about everyday skills and situations."
+      ],
+      "validation": {
+        "cloze": {
+          "optionGroups": []
+        }
+      },
+      "group": "A2",
+      "prompts": {
+        "generation": "Every task tests one form of can or could. Give enough context to choose between can, can't, could and couldn't; do not create blanks where two forms are both grammatical.",
+        "test": "Offer can, can't, could and couldn't as options, and make the context select exactly one.",
+        "cards": "One card, one form: ability, permission, request or past ability.",
+        "theoryReview": "Check that the learner drops -s, to and do after can, and uses could for the past."
+      }
+    },
+    {
+      "id": "could",
+      "order": 62,
+      "title": "Could (Past Ability & Polite Requests)",
+      "description": "Умение в прошлом, вежливые просьбы и предложения: could, couldn't и где нужен was/were able to.",
+      "rules": [
+        {
+          "id": "could-forms",
+          "name": "could / couldn't",
+          "summary": "Could + base verb works for all persons; couldn't is the negative, with no -s and no to.",
+          "keyPoints": [
+            "could + V1 for all persons",
+            "couldn't = could not",
+            "no -s after could",
+            "no to after could"
+          ],
+          "examples": [
+            "She could read at four.",
+            "We couldn't find the key.",
+            "He could swim very well.",
+            "They couldn't come yesterday."
+          ]
+        },
+        {
+          "id": "could-past-ability",
+          "name": "ability in the past",
+          "summary": "Use could and couldn't for a general ability in the past; use was/were able to for one successful action.",
+          "keyPoints": [
+            "general past ability: I could swim at five",
+            "couldn't = was not able to",
+            "one success: was/were able to",
+            "not could for a single achievement"
+          ],
+          "examples": [
+            "I could ride a bike when I was six.",
+            "She couldn't speak English two years ago.",
+            "The fire spread, but we were able to escape.",
+            "He could play chess when he was five."
+          ]
+        },
+        {
+          "id": "could-requests",
+          "name": "polite requests and offers",
+          "summary": "Could you ...? is a polite request, and we could ... offers an option.",
+          "keyPoints": [
+            "Could you + V1? = polite request",
+            "Could I + V1? = polite permission",
+            "we could ... = suggestion",
+            "more polite than can"
+          ],
+          "examples": [
+            "Could you help me, please?",
+            "Could I use your phone?",
+            "We could go to the cinema tonight.",
+            "You could ask your teacher."
+          ]
+        },
+        {
+          "id": "could-possibility",
+          "name": "possibility",
+          "summary": "Could also says that something is possible, but not certain.",
+          "keyPoints": [
+            "it could rain",
+            "not certain, only possible",
+            "could be / could have",
+            "different from will"
+          ],
+          "examples": [
+            "It could rain later.",
+            "This could be a problem.",
+            "She could be at home.",
+            "It could snow tomorrow."
+          ]
+        }
+      ],
+      "theory": "theory/could.ru-RU.md",
+      "testSets": [],
+      "promptNotes": [
+        "Test could + base verb for all persons, with no -s and no to.",
+        "Contrast present can with past could: I can swim now, but I couldn't swim at four.",
+        "Use could and couldn't for general past ability, not for a single successful action.",
+        "Test polite requests with Could you ...? and Could I ...?.",
+        "Test suggestions with we could and possibility with it could.",
+        "Never allow 'She coulds swim', 'I could to swim' or 'Do you could help?'.",
+        "Distractors must be clearly wrong in the sentence, not just less natural.",
+        "Use short A2 sentences about skills, help and everyday possibilities."
+      ],
+      "validation": {
+        "cloze": {
+          "optionGroups": []
+        }
+      },
+      "group": "A2",
+      "prompts": {
+        "generation": "Each task tests one use of could: general past ability, a negative, a polite request or a possibility. The time marker or the request must select exactly one form.",
+        "test": "Offer can, could, can't and couldn't as options, and make the context select exactly one.",
+        "cards": "One card, one use: past ability, request, suggestion or possibility.",
+        "theoryReview": "Check that could has no -s and no to, and that general past ability is not confused with one successful action."
+      }
+    },
+    {
+      "id": "comparatives-superlatives",
+      "order": 65,
+      "title": "Comparatives & Superlatives",
+      "description": "Сравнение двух объектов и выбор лучшего из группы: -er/-est, more/most, as…as и неправильные формы.",
+      "rules": [
+        {
+          "id": "comparative-forms",
+          "name": "comparative adjectives",
+          "summary": "Short adjectives take -er; longer adjectives take more. The comparative is followed by than.",
+          "keyPoints": [
+            "short adjective + -er: cheaper",
+            "long adjective: more expensive",
+            "than after the comparative",
+            "spelling: big → bigger, easy → easier"
+          ],
+          "examples": [
+            "This bag is cheaper than that one.",
+            "Tom is taller than me.",
+            "A train is faster than a bus.",
+            "This phone is more expensive than my laptop."
+          ]
+        },
+        {
+          "id": "superlative-forms",
+          "name": "superlative adjectives",
+          "summary": "Use the + -est for short adjectives and the most + adjective for longer ones.",
+          "keyPoints": [
+            "the cheapest",
+            "the most expensive",
+            "in for a place or group, of for a set",
+            "superlative always takes the"
+          ],
+          "examples": [
+            "It is the cheapest hotel in town.",
+            "He is the tallest in the class.",
+            "It is the most expensive watch here.",
+            "It was the best day of my life."
+          ]
+        },
+        {
+          "id": "irregular-comparison",
+          "name": "irregular forms",
+          "summary": "Good, bad, far, little and much have irregular comparative and superlative forms.",
+          "keyPoints": [
+            "good → better → the best",
+            "bad → worse → the worst",
+            "far → further → the furthest",
+            "little → less → the least"
+          ],
+          "examples": [
+            "This film is better than the book.",
+            "It is the worst day of the week.",
+            "The station is further than I thought.",
+            "We have less time than yesterday."
+          ]
+        },
+        {
+          "id": "as-as",
+          "name": "as ... as",
+          "summary": "As + adjective + as says two things are equal; not as ... as says one is less.",
+          "keyPoints": [
+            "as tall as",
+            "not as expensive as",
+            "twice as old as",
+            "positive adjective between as ... as"
+          ],
+          "examples": [
+            "She is as tall as her brother.",
+            "This test is as difficult as the last one.",
+            "This bag is not as expensive as that one.",
+            "He is twice as old as me."
+          ]
+        }
+      ],
+      "theory": "theory/comparatives-superlatives.ru-RU.md",
+      "testSets": [],
+      "promptNotes": [
+        "Give both objects in the sentence so the comparative is unambiguous: This bag is ___ (cheap) than that one.",
+        "Test -er and more across the whole test, including spelling: bigger, easier, nicer, hotter.",
+        "Every superlative task needs the article the and a clear group: the best student in the class.",
+        "Include good/better/best and bad/worse/worst at least twice.",
+        "Test as ... as with a positive adjective and not as ... as.",
+        "Never accept double forms such as more cheaper or the most cheapest.",
+        "Do not create a blank where both the comparative and the positive form are grammatical.",
+        "Use A2 vocabulary and everyday objects, places and people."
+      ],
+      "validation": {
+        "cloze": {
+          "optionGroups": []
+        }
+      },
+      "group": "A2",
+      "prompts": {
+        "generation": "Every task compares two named things or ranks one thing inside a named group. Give the base adjective in brackets and make the expected form the only correct one.",
+        "test": "Offer the positive, comparative and superlative of the same adjective, and let the sentence decide.",
+        "cards": "One card, one pair: comparative or superlative of a single adjective.",
+        "theoryReview": "Check -er/-est vs more/most, the article the, than, and the as ... as pattern."
+      }
+    },
+    {
+      "id": "adverbs-of-manner",
+      "order": 67,
+      "title": "Adverbs of Manner",
+      "description": "Как описать, каким образом выполняется действие: наречия на -ly, особые формы и место в предложении.",
+      "rules": [
+        {
+          "id": "adverb-forms",
+          "name": "adjective + -ly",
+          "summary": "Most manner adverbs are formed by adding -ly to an adjective, with fixed spelling changes.",
+          "keyPoints": [
+            "quick → quickly",
+            "-y after a consonant → -ily: easy → easily",
+            "-le → -ly: simple → simply",
+            "-ic → -ically: basic → basically"
+          ],
+          "examples": [
+            "She speaks quietly.",
+            "He drives carefully.",
+            "They finished the work quickly.",
+            "She passed the test easily."
+          ]
+        },
+        {
+          "id": "irregular-adverbs",
+          "name": "irregular adverbs",
+          "summary": "Good, fast, hard, early and late have irregular or unchanged adverb forms.",
+          "keyPoints": [
+            "good → well",
+            "fast → fast",
+            "hard → hard",
+            "hardly = almost not",
+            "friendly stays an adjective"
+          ],
+          "examples": [
+            "She sings very well.",
+            "He runs fast.",
+            "They work hard.",
+            "I hardly know him."
+          ]
+        },
+        {
+          "id": "adverb-position",
+          "name": "position in the sentence",
+          "summary": "A manner adverb usually goes after the verb or after the object, not between the verb and its object.",
+          "keyPoints": [
+            "after the verb",
+            "after the object",
+            "not between verb and object",
+            "adjectives after feel, look, sound"
+          ],
+          "examples": [
+            "She speaks English well.",
+            "He opened the door slowly.",
+            "I feel good.",
+            "It looks nice."
+          ]
+        },
+        {
+          "id": "adverb-comparison",
+          "name": "comparing adverbs",
+          "summary": "Use more with longer adverbs and -er with short ones; as ... as compares them.",
+          "keyPoints": [
+            "more carefully",
+            "faster, harder",
+            "as quickly as",
+            "than after the comparative"
+          ],
+          "examples": [
+            "She drives more carefully than me.",
+            "He runs faster than his brother.",
+            "Please come as quickly as you can.",
+            "They work harder than us."
+          ]
+        }
+      ],
+      "theory": "theory/adverbs-of-manner.ru-RU.md",
+      "testSets": [],
+      "promptNotes": [
+        "Give the adjective in brackets and ask for the adverb: She speaks ___ (quiet).",
+        "Test the -ly spelling changes: easily, happily, simply, basically, fully.",
+        "Include good → well, fast → fast, hard → hard and the meaning of hardly.",
+        "Test the position after the verb or object: She speaks English well, not She speaks well English.",
+        "Test adjectives after feel, look, sound, taste and smell: I feel good.",
+        "Do not accept a bare adjective where an adverb is required.",
+        "Distractors must be clearly wrong in the sentence.",
+        "Use A2 vocabulary and everyday actions."
+      ],
+      "validation": {
+        "cloze": {
+          "optionGroups": []
+        }
+      },
+      "group": "A2",
+      "prompts": {
+        "generation": "Each task tests the adverb form or its position. Give the base adjective in brackets or a clear gap after the object so exactly one form fits.",
+        "test": "Offer the adjective, the -ly adverb and a wrong form such as fastly or goodly, and let the sentence decide.",
+        "cards": "One card, one pair: adjective and its adverb, with a short example.",
+        "theoryReview": "Check the -ly form, the irregular forms, and the position after the object."
+      }
+    },
+    {
+      "id": "imperatives",
+      "order": 68,
+      "title": "Imperatives",
+      "description": "Команды, инструкции, просьбы и предупреждения: V1, Don't, please и let's.",
+      "rules": [
+        {
+          "id": "imperative-form",
+          "name": "imperative form",
+          "summary": "The imperative uses the base verb with no subject, no to and no -s.",
+          "keyPoints": [
+            "V1 with no subject",
+            "no to",
+            "no -s",
+            "same form for one person and a group"
+          ],
+          "examples": [
+            "Close the door.",
+            "Open your books.",
+            "Turn left at the lights.",
+            "Have a nice day."
+          ]
+        },
+        {
+          "id": "imperative-negative",
+          "name": "negative imperative",
+          "summary": "Use Don't + base verb for a negative instruction; Do not is the formal version.",
+          "keyPoints": [
+            "Don't + V1",
+            "Don't be late",
+            "Do not enter (formal)",
+            "no to after don't"
+          ],
+          "examples": [
+            "Don't touch the stove.",
+            "Don't be late.",
+            "Don't worry.",
+            "Do not use your phone here."
+          ]
+        },
+        {
+          "id": "imperative-politeness",
+          "name": "please and let's",
+          "summary": "Please makes an imperative polite, and let's + base verb suggests doing something together.",
+          "keyPoints": [
+            "please at the start or end",
+            "Could you ...? is even more polite",
+            "Let's + V1",
+            "Let's not + V1"
+          ],
+          "examples": [
+            "Please sit down.",
+            "Sit down, please.",
+            "Let's go.",
+            "Let's not wait."
+          ]
+        },
+        {
+          "id": "imperative-be-have",
+          "name": "be and have",
+          "summary": "Be and have also form imperatives: be careful, have fun.",
+          "keyPoints": [
+            "Be quiet",
+            "Be careful!",
+            "Have fun!",
+            "Have a good trip"
+          ],
+          "examples": [
+            "Be quiet, please.",
+            "Be careful!",
+            "Have fun at the party!",
+            "Have a good trip."
+          ]
+        }
+      ],
+      "theory": "theory/imperatives.ru-RU.md",
+      "testSets": [],
+      "promptNotes": [
+        "Test the base verb with no subject, no to and no -s.",
+        "Test negative imperatives with Don't + V1 and formal Do not + V1.",
+        "Include please at the start and at the end of the sentence.",
+        "Test Let's + V1 and Let's not + V1.",
+        "Include Be and Have imperatives: Be careful, Have fun.",
+        "Do not create tasks where the imperative and a statement are both correct.",
+        "Distractors must be clearly wrong: To close, You close, Closes.",
+        "Use A2 situations: instructions, advice, warnings and invitations."
+      ],
+      "validation": {
+        "cloze": {
+          "optionGroups": []
+        }
+      },
+      "group": "A2",
+      "prompts": {
+        "generation": "Each task tests one imperative form: affirmative, negative, please or let's. The situation must make the command or request clear.",
+        "test": "Offer the base verb, an -s form, a to-infinitive and a don't form, and let the sentence decide.",
+        "cards": "One card, one function: command, instruction, warning or invitation.",
+        "theoryReview": "Check that the imperative has no subject, no to and no -s, and that negatives use don't."
+      }
+    },
+    {
+      "id": "going-to",
+      "order": 70,
+      "title": "Going to (Future Plans)",
+      "description": "Планы и намерения на будущее, а также предсказания по очевидным признакам: am/is/are going to.",
+      "rules": [
+        {
+          "id": "going-to-forms",
+          "name": "going to",
+          "summary": "Form the future with am/is/are + going to + base verb.",
+          "keyPoints": [
+            "I am going to work",
+            "he / she / it is going to work",
+            "you / we / they are going to work",
+            "base verb after to"
+          ],
+          "examples": [
+            "I am going to buy a new phone.",
+            "She is going to study medicine.",
+            "They are going to move house.",
+            "We aren't going to wait."
+          ]
+        },
+        {
+          "id": "going-to-plans",
+          "name": "plans and intentions",
+          "summary": "Use going to for a plan or intention that is already decided.",
+          "keyPoints": [
+            "a decision already made",
+            "intentions",
+            "future time expressions",
+            "not for a decision made now"
+          ],
+          "examples": [
+            "I'm going to visit my parents this weekend.",
+            "She's going to start a new course.",
+            "We're going to travel in May.",
+            "He's going to look for a job."
+          ]
+        },
+        {
+          "id": "going-to-evidence",
+          "name": "predictions from evidence",
+          "summary": "Use going to for a prediction based on something you can see or know now.",
+          "keyPoints": [
+            "visible evidence",
+            "Look at those clouds",
+            "He's going to fall!",
+            "the cause is present now"
+          ],
+          "examples": [
+            "Look at those clouds — it's going to rain.",
+            "He's going to fall!",
+            "This cake is going to be delicious.",
+            "She's going to win the race."
+          ]
+        },
+        {
+          "id": "going-to-questions",
+          "name": "questions and negatives",
+          "summary": "Questions put be before the subject; negatives put not after be. Never use do.",
+          "keyPoints": [
+            "Are you going to come?",
+            "Is she going to sing?",
+            "I'm not going to wait",
+            "no do / does with going to"
+          ],
+          "examples": [
+            "Are you going to come?",
+            "Is she going to sing tonight?",
+            "I'm not going to wait any more.",
+            "What are you going to do?"
+          ]
+        }
+      ],
+      "theory": "theory/going-to.ru-RU.md",
+      "testSets": [],
+      "promptNotes": [
+        "Test the full form am/is/are going to + V1, not just the words going to.",
+        "Include plans, intentions and predictions based on visible evidence.",
+        "Test questions with be before the subject and negatives with not after be.",
+        "Never allow do/does with going to: not 'Do you going to come?'.",
+        "Keep the base verb after to: going to swim, not going to swimming.",
+        "Use a clear time marker for plans: this weekend, next year, on Friday.",
+        "Use visible evidence for predictions: Look at those clouds, He's going to fall.",
+        "Use short A2 sentences and everyday plans."
+      ],
+      "validation": {
+        "cloze": {
+          "optionGroups": []
+        }
+      },
+      "group": "A2",
+      "prompts": {
+        "generation": "Each task tests one use of going to: a plan, a prediction from evidence, a question or a negative. Make the time marker or the visible evidence explicit so the form is the only correct answer.",
+        "test": "Offer am/is/are going to and a few wrong forms such as will, present continuous or going to + -ing, and let the sentence decide.",
+        "cards": "One card, one use: plan, prediction, question or negative.",
+        "theoryReview": "Check that be is present, the verb after to is in the base form, and questions and negatives use be, not do."
+      }
+    },
+    {
+      "id": "will-future",
+      "order": 75,
+      "title": "Will (Future)",
+      "description": "Спонтанные решения, обещания, предложения помощи и предсказания: will, won't, вопросы и разница с going to.",
+      "rules": [
+        {
+          "id": "will-forms",
+          "name": "will / won't",
+          "summary": "Will + base verb works for all persons; won't is the negative and there is no -s and no to.",
+          "keyPoints": [
+            "will + V1 for all persons",
+            "won't = will not",
+            "no -s after will",
+            "no to after will"
+          ],
+          "examples": [
+            "I will help you.",
+            "She will come later.",
+            "They won't wait.",
+            "He won't tell anyone."
+          ]
+        },
+        {
+          "id": "will-decisions",
+          "name": "decisions, offers, promises",
+          "summary": "Use will for a decision made at the moment of speaking, an offer or a promise.",
+          "keyPoints": [
+            "a decision made now",
+            "offers: I'll carry it",
+            "promises: I'll call you",
+            "refusals: I won't"
+          ],
+          "examples": [
+            "The phone is ringing. — I'll answer it.",
+            "It's hot. I'll open the window.",
+            "I'll call you tomorrow.",
+            "No, I won't."
+          ]
+        },
+        {
+          "id": "will-predictions",
+          "name": "predictions",
+          "summary": "Use will for a prediction or an opinion about the future, often with I think, probably, maybe.",
+          "keyPoints": [
+            "I think ... will ...",
+            "probably / maybe / I'm sure",
+            "opinion about the future",
+            "no evidence needed"
+          ],
+          "examples": [
+            "I think she will pass the exam.",
+            "It will probably rain tomorrow.",
+            "I'm sure you'll like it.",
+            "Maybe he'll come later."
+          ]
+        },
+        {
+          "id": "will-questions",
+          "name": "questions and short answers",
+          "summary": "Questions start with will before the subject, and short answers use will or won't.",
+          "keyPoints": [
+            "Will + subject + V1?",
+            "Yes, I will. / No, I won't.",
+            "Will you help me?",
+            "no do / does with will"
+          ],
+          "examples": [
+            "Will you help me?",
+            "Will she come to the party?",
+            "Yes, I will. / No, I won't.",
+            "What will you do next?"
+          ]
+        },
+        {
+          "id": "will-vs-going-to",
+          "name": "will vs going to",
+          "summary": "Use will for a decision now or an opinion; use going to for a plan made before or evidence you can see.",
+          "keyPoints": [
+            "decision now → will",
+            "plan before → going to",
+            "opinion → will",
+            "visible evidence → going to"
+          ],
+          "examples": [
+            "The phone is ringing. — I'll answer it.",
+            "I'm going to answer all the emails tonight.",
+            "I think he'll win.",
+            "Look! He's going to win."
+          ]
+        }
+      ],
+      "theory": "theory/will-future.ru-RU.md",
+      "testSets": [],
+      "promptNotes": [
+        "Test will + base verb for all persons, with no -s and no to.",
+        "Include spontaneous decisions, offers, promises and refusals: I'll answer it, I won't.",
+        "Test predictions with I think, probably, maybe and I'm sure.",
+        "Test questions with Will + subject + V1 and short answers with will/won't.",
+        "Include at least one contrast with going to: decision now vs plan before, or opinion vs evidence.",
+        "Never allow 'She wills come', 'I will to go' or 'Do you will come?'.",
+        "Distractors must be clearly wrong in the sentence, not just less natural.",
+        "Use short A2 sentences about everyday plans, help and the weather."
+      ],
+      "validation": {
+        "cloze": {
+          "optionGroups": []
+        }
+      },
+      "group": "A2",
+      "prompts": {
+        "generation": "Each task tests one use of will: a decision now, an offer, a promise, a prediction or a question. Add a clear cue such as 'The phone is ringing' or 'I think' so exactly one form fits.",
+        "test": "Offer will, won't, going to and a wrong form such as wills or will to go, and make the context select exactly one.",
+        "cards": "One card, one function: decision now, offer, promise, prediction or question.",
+        "theoryReview": "Check that will has no -s and no to, and that the learner can contrast will with going to."
+      }
+    },
+    {
+      "id": "countable-uncountable",
+      "order": 80,
+      "title": "Countable & Uncountable Nouns",
+      "description": "Какие существительные считают по штукам, а какие нет, и как это влияет на артикли, количество и глагол.",
+      "rules": [
+        {
+          "id": "countable-nouns",
+          "name": "countable nouns",
+          "summary": "Countable nouns have a singular and a plural form and take a/an, numbers, many and few.",
+          "keyPoints": [
+            "a book / books",
+            "a / an in the singular",
+            "many, few, a few",
+            "the verb agrees with the number"
+          ],
+          "examples": [
+            "I have two books.",
+            "She bought a chair.",
+            "There are many students here.",
+            "The books are new."
+          ]
+        },
+        {
+          "id": "uncountable-nouns",
+          "name": "uncountable nouns",
+          "summary": "Uncountable nouns have no plural and take no a/an; they use a singular verb and much or little.",
+          "keyPoints": [
+            "no a / an",
+            "no plural form",
+            "singular verb",
+            "much, little, a little"
+          ],
+          "examples": [
+            "I need some money.",
+            "Water is important.",
+            "The news is good.",
+            "We have little time."
+          ]
+        },
+        {
+          "id": "measuring-uncountable",
+          "name": "counting by portions",
+          "summary": "Count uncountable nouns with a unit: a piece of, a glass of, a slice of, a kilo of.",
+          "keyPoints": [
+            "a piece of advice",
+            "a glass of water",
+            "a slice of bread",
+            "a kilo of rice"
+          ],
+          "examples": [
+            "I need a piece of information.",
+            "She gave me a good piece of advice.",
+            "Can I have a glass of water?",
+            "We bought a kilo of rice."
+          ]
+        },
+        {
+          "id": "both-meanings",
+          "name": "same word, two meanings",
+          "summary": "Some nouns are uncountable in a general sense and countable when they mean a portion, a type or an object.",
+          "keyPoints": [
+            "coffee → a coffee",
+            "paper → a paper",
+            "glass → a glass",
+            "hair → a hair"
+          ],
+          "examples": [
+            "I like coffee.",
+            "Can I have a coffee, please?",
+            "I need some paper.",
+            "She wrote it on a piece of paper."
+          ]
+        }
+      ],
+      "theory": "theory/countable-uncountable.ru-RU.md",
+      "testSets": [],
+      "promptNotes": [
+        "Use the common uncountable set: money, water, bread, time, work, information, advice, news, furniture, luggage.",
+        "Test that uncountable nouns take no a/an and no plural: not 'a money', 'two advices', 'informations'.",
+        "Test the singular verb with uncountable nouns: Money is important; The news is good.",
+        "Test portion expressions: a piece of advice, a glass of water, a slice of bread.",
+        "Include one countable/uncountable contrast such as coffee vs a coffee or paper vs a paper.",
+        "Do not create a blank where both the countable and uncountable reading are correct.",
+        "Distractors must be clearly wrong in the specific sentence.",
+        "Use A2 vocabulary and everyday situations."
+      ],
+      "validation": {
+        "cloze": {
+          "optionGroups": []
+        }
+      },
+      "group": "A2",
+      "prompts": {
+        "generation": "Each task tests the countable or uncountable behaviour of one noun: an article, a plural, a verb or a portion word. The sentence must make the reading unambiguous.",
+        "test": "Offer a/an, a plural form, a portion word and a verb form as options, and let the noun and sentence decide.",
+        "cards": "One card, one noun: countable or uncountable, with a short example.",
+        "theoryReview": "Check a/an, plural forms, verb agreement and portion words, not just a single list of nouns."
+      }
+    },
+    {
+      "id": "quantifiers",
+      "order": 85,
+      "title": "Some, Any, Much, Many, A lot of",
+      "description": "Кванторы для исчисляемых и неисчисляемых существительных: some, any, much, many, a lot of, a few, a little.",
+      "rules": [
+        {
+          "id": "some-any",
+          "name": "some and any",
+          "summary": "Use some in statements and offers; use any in negatives and questions.",
+          "keyPoints": [
+            "some in statements",
+            "any in negatives and questions",
+            "some in offers and requests",
+            "any = no matter which in statements"
+          ],
+          "examples": [
+            "I have some money.",
+            "I don't have any money.",
+            "Would you like some tea?",
+            "Are there any apples?"
+          ]
+        },
+        {
+          "id": "much-many",
+          "name": "much and many",
+          "summary": "Much goes with uncountable nouns; many goes with countable plurals, mostly in questions and negatives.",
+          "keyPoints": [
+            "much + uncountable",
+            "many + countable plural",
+            "common in questions and negatives",
+            "How much / How many"
+          ],
+          "examples": [
+            "How much time do we have?",
+            "How many books did you buy?",
+            "I don't have much free time.",
+            "There aren't many people here."
+          ]
+        },
+        {
+          "id": "a-lot-of",
+          "name": "a lot of",
+          "summary": "A lot of and lots of work with both countable and uncountable nouns and are common in statements.",
+          "keyPoints": [
+            "a lot of + countable or uncountable",
+            "lots of is more informal",
+            "common in positive statements",
+            "not used after how"
+          ],
+          "examples": [
+            "She has a lot of homework.",
+            "We bought a lot of fruit.",
+            "There are lots of friends here.",
+            "He has a lot of money."
+          ]
+        },
+        {
+          "id": "a-few-a-little",
+          "name": "a few and a little",
+          "summary": "A few goes with countable nouns and a little with uncountable nouns; without the article they mean almost none.",
+          "keyPoints": [
+            "a few + countable",
+            "a little + uncountable",
+            "few = almost none",
+            "little = almost none"
+          ],
+          "examples": [
+            "I need a few days.",
+            "We have a little time.",
+            "He has few friends here.",
+            "There is little water left."
+          ]
+        }
+      ],
+      "theory": "theory/quantifiers.ru-RU.md",
+      "testSets": [],
+      "promptNotes": [
+        "Choose the noun first: countable plural or uncountable. Then only one quantifier family fits.",
+        "Test some vs any in statements, negatives and questions, including offers: Would you like some tea?",
+        "Test much vs many in questions and negatives: How much time? How many books?",
+        "Test a lot of with both noun types in positive statements.",
+        "Test a few vs a little and the negative meaning of few and little.",
+        "Do not create a blank where both 'some' and 'any' are correct.",
+        "Never allow 'many water', 'much books' or 'a few money'.",
+        "Use A2 vocabulary and everyday quantities."
+      ],
+      "validation": {
+        "cloze": {
+          "optionGroups": []
+        }
+      },
+      "group": "A2",
+      "prompts": {
+        "generation": "Each task tests one quantifier decision for a given noun. State the noun and the sentence type clearly, and make exactly one quantifier correct.",
+        "test": "Offer quantifiers for both noun types, such as much, many, a few and a little, and let the noun decide.",
+        "cards": "One card, one quantifier with a countable and an uncountable example.",
+        "theoryReview": "Check the countable/uncountable choice first, then the sentence type (statement, negative, question)."
+      }
+    },
+    {
+      "id": "too-enough",
+      "order": 88,
+      "title": "Too & Enough",
+      "description": "Слишком много и достаточно: too, too much/many, enough, not ... enough и место этих слов в предложении.",
+      "rules": [
+        {
+          "id": "too-adjective",
+          "name": "too + adjective",
+          "summary": "Too goes before an adjective or adverb and means more than is needed.",
+          "keyPoints": [
+            "too + adjective",
+            "too + adverb",
+            "too ≠ very",
+            "too ... to + V1"
+          ],
+          "examples": [
+            "The coffee is too hot.",
+            "He drives too fast.",
+            "This bag is too expensive for me.",
+            "I'm too tired to go out."
+          ]
+        },
+        {
+          "id": "too-much-many",
+          "name": "too much / too many",
+          "summary": "Use too much with uncountable nouns and too many with countable plurals.",
+          "keyPoints": [
+            "too much + uncountable",
+            "too many + countable plural",
+            "too much noise, too many cars",
+            "no of before the noun"
+          ],
+          "examples": [
+            "There is too much salt in the soup.",
+            "There are too many cars in the centre.",
+            "I have too much work today.",
+            "She made too many mistakes."
+          ]
+        },
+        {
+          "id": "enough-noun",
+          "name": "enough + noun",
+          "summary": "Enough goes before a noun and means as much as is needed.",
+          "keyPoints": [
+            "enough + noun",
+            "not enough + noun",
+            "enough time, enough chairs",
+            "no of before the noun"
+          ],
+          "examples": [
+            "We have enough time.",
+            "There aren't enough chairs.",
+            "She has enough money for the ticket.",
+            "We don't have enough information."
+          ]
+        },
+        {
+          "id": "adjective-enough",
+          "name": "adjective + enough",
+          "summary": "Enough goes after an adjective or adverb, and not ... enough means not as much as needed.",
+          "keyPoints": [
+            "adjective + enough",
+            "adverb + enough",
+            "not + adjective + enough",
+            "enough + to + V1"
+          ],
+          "examples": [
+            "The room is big enough.",
+            "He speaks loudly enough.",
+            "The coffee isn't hot enough.",
+            "She isn't old enough to drive."
+          ]
+        }
+      ],
+      "theory": "theory/too-enough.ru-RU.md",
+      "testSets": [],
+      "promptNotes": [
+        "Test too before an adjective or adverb, and contrast it with very.",
+        "Test too much with uncountable nouns and too many with countable plurals.",
+        "Test enough before a noun and after an adjective.",
+        "Test not ... enough as the opposite of too.",
+        "Include the too + adjective + to + V1 pattern: too tired to go.",
+        "Never allow 'too much hot', 'enough big' or 'too many water'.",
+        "Do not create a blank where both too and very are correct.",
+        "Use A2 vocabulary and everyday situations."
+      ],
+      "validation": {
+        "cloze": {
+          "optionGroups": []
+        }
+      },
+      "group": "A2",
+      "prompts": {
+        "generation": "Each task tests one position or one countable/uncountable choice: too + adjective, too much/many + noun, enough + noun or adjective + enough. The sentence must make exactly one option correct.",
+        "test": "Offer too, very, enough, too much and too many, and let the noun or adjective decide.",
+        "cards": "One card, one pattern: too hot, too much water, enough time, big enough.",
+        "theoryReview": "Check the position of too and enough and the countable/uncountable choice before the noun."
+      }
+    },
+    {
+      "id": "prepositions-of-time",
+      "order": 90,
+      "title": "Prepositions of Time (at, on, in)",
+      "description": "at, on и in с временем, датами и периодами, а также выражения без предлога.",
+      "rules": [
+        {
+          "id": "at-time",
+          "name": "at",
+          "summary": "Use at with clock times, exact moments and a group of fixed expressions.",
+          "keyPoints": [
+            "at 7 o'clock, at noon, at midnight",
+            "at night",
+            "at the weekend (BrE)",
+            "at the moment, at Christmas"
+          ],
+          "examples": [
+            "The film starts at eight.",
+            "I often work at night.",
+            "We meet at the weekend.",
+            "She is busy at the moment."
+          ]
+        },
+        {
+          "id": "on-days",
+          "name": "on",
+          "summary": "Use on with days, dates and one specific day, including a day plus a part of the day.",
+          "keyPoints": [
+            "on Monday, on Fridays",
+            "on 5 May",
+            "on my birthday",
+            "on Monday morning"
+          ],
+          "examples": [
+            "We meet on Tuesdays.",
+            "Her birthday is on 12 August.",
+            "I have a lesson on Monday morning.",
+            "It happened on a cold day."
+          ]
+        },
+        {
+          "id": "in-periods",
+          "name": "in",
+          "summary": "Use in with months, years, seasons, parts of the day and longer periods.",
+          "keyPoints": [
+            "in July, in 2024",
+            "in summer",
+            "in the morning",
+            "in two weeks"
+          ],
+          "examples": [
+            "It is hot in July.",
+            "She was born in 1998.",
+            "I drink coffee in the morning.",
+            "I'll be back in ten minutes."
+          ]
+        },
+        {
+          "id": "no-preposition",
+          "name": "no preposition",
+          "summary": "Next, last, this and every take no preposition before a time expression.",
+          "keyPoints": [
+            "next week",
+            "last year",
+            "this morning",
+            "every day"
+          ],
+          "examples": [
+            "See you next week.",
+            "I saw her last year.",
+            "This morning was cold.",
+            "I run every day."
+          ]
+        }
+      ],
+      "theory": "theory/prepositions-of-time.ru-RU.md",
+      "testSets": [],
+      "promptNotes": [
+        "Give a clear time expression so exactly one preposition fits: ___ Monday, ___ 2024, ___ the morning.",
+        "Test at with clock times and fixed phrases: at 7 o'clock, at night, at the weekend.",
+        "Test on with days, dates and day + part of day: on Monday, on 5 May, on Monday morning.",
+        "Test in with months, years, seasons and parts of the day: in July, in 2024, in the morning.",
+        "Test zero preposition with next, last, this and every: next week, last year, this morning.",
+        "Include the contrast in the morning vs on Monday morning vs at night.",
+        "Do not create a blank where both at and on are correct.",
+        "Use A2 vocabulary and everyday schedules."
+      ],
+      "validation": {
+        "cloze": {
+          "optionGroups": []
+        }
+      },
+      "group": "A2",
+      "prompts": {
+        "generation": "Each task tests one time expression with one correct preposition, or a zero preposition after next, last, this or every. The time word must make the choice unambiguous.",
+        "test": "Offer at, on, in and a zero article option, and let the time expression decide.",
+        "cards": "One card, one scale: exact time, day or period.",
+        "theoryReview": "Check at/on/in and the zero preposition with next, last, this and every, including day + part of day."
+      }
+    },
+    {
+      "id": "prepositions-of-movement",
+      "order": 92,
+      "title": "Prepositions of Movement",
+      "description": "Направление и движение: to, into, out of, on, off, through, across, along, over и другие.",
+      "rules": [
+        {
+          "id": "to-into",
+          "name": "to and into",
+          "summary": "To shows direction to a place; into shows movement inside something.",
+          "keyPoints": [
+            "go to school",
+            "walk into the room",
+            "to = direction",
+            "into = inside"
+          ],
+          "examples": [
+            "I go to school by bus.",
+            "She walked into the room.",
+            "We drove to the airport.",
+            "He jumped into the water."
+          ]
+        },
+        {
+          "id": "in-on-vs-into-onto",
+          "name": "in / on vs into / onto",
+          "summary": "In and on show position; into and onto show movement to that position.",
+          "keyPoints": [
+            "be in the car → get into the car",
+            "be on the table → put onto the table",
+            "get on the bus",
+            "get off the bus"
+          ],
+          "examples": [
+            "She is in the car.",
+            "She got into the car.",
+            "The book is on the table.",
+            "He put the book onto the table."
+          ]
+        },
+        {
+          "id": "through-across-along",
+          "name": "through, across, along",
+          "summary": "Through goes inside something, across goes from one side to the other, and along follows a line.",
+          "keyPoints": [
+            "through the tunnel",
+            "across the road",
+            "along the river",
+            "around the city"
+          ],
+          "examples": [
+            "We walked through the forest.",
+            "She swam across the river.",
+            "They walked along the street.",
+            "We travelled around the world."
+          ]
+        },
+        {
+          "id": "up-down-over-under",
+          "name": "up, down, over, under",
+          "summary": "Up and down show vertical movement; over and under show movement above or below something.",
+          "keyPoints": [
+            "go up the stairs",
+            "go down the hill",
+            "jump over the fence",
+            "go under the bridge"
+          ],
+          "examples": [
+            "She went up the stairs.",
+            "We ran down the hill.",
+            "He jumped over the fence.",
+            "The cat went under the bridge."
+          ]
+        },
+        {
+          "id": "no-to-home-there",
+          "name": "home, there, here",
+          "summary": "Home, there and here take no preposition after a verb of movement.",
+          "keyPoints": [
+            "go home",
+            "go there",
+            "come here",
+            "no to before home, there, here"
+          ],
+          "examples": [
+            "I go home at six.",
+            "We went there last year.",
+            "Come here, please.",
+            "She drove home."
+          ]
+        }
+      ],
+      "theory": "theory/prepositions-of-movement.ru-RU.md",
+      "testSets": [],
+      "promptNotes": [
+        "Give a clear destination or path so exactly one preposition fits.",
+        "Contrast position and movement: in the car vs get into the car, on the table vs put onto the table.",
+        "Test to vs into and in/on vs into/onto.",
+        "Test through, across and along with clear physical situations.",
+        "Test up, down, over and under.",
+        "Test zero preposition with home, there and here: go home, not go to home.",
+        "Do not create a blank where both to and into are correct.",
+        "Use A2 vocabulary and simple everyday movement."
+      ],
+      "validation": {
+        "cloze": {
+          "optionGroups": []
+        }
+      },
+      "group": "A2",
+      "prompts": {
+        "generation": "Each task tests one movement preposition in a physical scene. The start and end point must make the choice unambiguous.",
+        "test": "Offer to, into, on and off as options, and let the scene decide.",
+        "cards": "One card, one direction: to, into, out of, through, across or along.",
+        "theoryReview": "Check movement vs position and the zero preposition with home, there and here."
+      }
+    },
+    {
+      "id": "reflexive-pronouns",
+      "order": 95,
+      "title": "Reflexive Pronouns",
+      "description": "myself, yourself, himself и другие: когда действие возвращается к действующему лицу и когда «себя» не нужен.",
+      "rules": [
+        {
+          "id": "reflexive-forms",
+          "name": "reflexive forms",
+          "summary": "Each person has its own reflexive pronoun, from myself to themselves.",
+          "keyPoints": [
+            "I → myself, you → yourself",
+            "he → himself, she → herself, it → itself",
+            "we → ourselves, you → yourselves",
+            "they → themselves"
+          ],
+          "examples": [
+            "I cut myself.",
+            "She looked at herself in the mirror.",
+            "We enjoyed ourselves.",
+            "They introduced themselves."
+          ]
+        },
+        {
+          "id": "reflexive-use",
+          "name": "subject and object are the same",
+          "summary": "Use a reflexive pronoun when the subject and the object are the same person or thing.",
+          "keyPoints": [
+            "the action returns to the subject",
+            "I cut myself",
+            "the cat washed itself",
+            "not for a different object"
+          ],
+          "examples": [
+            "I cut myself with a knife.",
+            "The cat washed itself.",
+            "He taught himself to play.",
+            "She hurt herself."
+          ]
+        },
+        {
+          "id": "reflexive-by",
+          "name": "by myself",
+          "summary": "By + reflexive pronoun means alone or without help.",
+          "keyPoints": [
+            "by myself = alone",
+            "by yourself = on your own",
+            "by themselves",
+            "did it myself"
+          ],
+          "examples": [
+            "I did it by myself.",
+            "She lives by herself.",
+            "They travelled by themselves.",
+            "He learned to cook by himself."
+          ]
+        },
+        {
+          "id": "reflexive-not-needed",
+          "name": "when not to use it",
+          "summary": "English does not use a reflexive pronoun after feel, relax, concentrate, wake up and get up.",
+          "keyPoints": [
+            "I feel good, not I feel myself good",
+            "relax, not relax yourself",
+            "wake up, get up",
+            "each other vs themselves"
+          ],
+          "examples": [
+            "I feel good.",
+            "Please relax.",
+            "I woke up at seven.",
+            "They love each other."
+          ]
+        }
+      ],
+      "theory": "theory/reflexive-pronouns.ru-RU.md",
+      "testSets": [],
+      "promptNotes": [
+        "Test the full set: myself, yourself, himself, herself, itself, ourselves, yourselves, themselves.",
+        "Require the subject and the object to be the same person in reflexive tasks.",
+        "Test by + reflexive pronoun for alone or without help.",
+        "Test that feel, relax, wake up and get up take no reflexive pronoun.",
+        "Contrast each other (mutual) with -selves (themselves).",
+        "Never allow forms such as hisself, theirselves or ourself.",
+        "Distractors must be clearly wrong in the sentence.",
+        "Use A2 vocabulary and everyday actions."
+      ],
+      "validation": {
+        "cloze": {
+          "optionGroups": []
+        }
+      },
+      "group": "A2",
+      "prompts": {
+        "generation": "Each task tests one reflexive pronoun whose person and number are fixed by the subject. Do not create a blank where a personal pronoun is also correct.",
+        "test": "Offer the matching reflexive pronoun, a wrong reflexive form and a personal pronoun, and let the subject decide.",
+        "cards": "One card, one person: the reflexive pronoun with a short example.",
+        "theoryReview": "Check the person and number of the reflexive pronoun and the cases where English does not use one."
+      }
+    },
+    {
+      "id": "indefinite-pronouns",
+      "order": 98,
+      "title": "Indefinite Pronouns (someone, anyone, no one)",
+      "description": "Кто-то, что-то, никто и места: some-, any-, no-, every-, единственное число и запрет двойного отрицания.",
+      "rules": [
+        {
+          "id": "indefinite-forms",
+          "name": "the four families",
+          "summary": "Some-, any-, no- and every- combine with -one/-body, -thing and -where.",
+          "keyPoints": [
+            "someone / somebody",
+            "anything / nothing",
+            "everywhere / nowhere",
+            "-one and -body are the same"
+          ],
+          "examples": [
+            "Someone is at the door.",
+            "I need something to eat.",
+            "Nobody is home.",
+            "We went everywhere."
+          ]
+        },
+        {
+          "id": "indefinite-some-any",
+          "name": "some- and any-",
+          "summary": "Some- forms go in statements; any- forms go in questions and negatives.",
+          "keyPoints": [
+            "some- in statements",
+            "any- in questions and negatives",
+            "no- with a negative meaning",
+            "any- in offers is possible"
+          ],
+          "examples": [
+            "Someone called you.",
+            "Is anyone home?",
+            "I don't need anything.",
+            "Would you like something to drink?"
+          ]
+        },
+        {
+          "id": "indefinite-singular",
+          "name": "singular verb",
+          "summary": "Every indefinite pronoun takes a singular verb.",
+          "keyPoints": [
+            "everyone is",
+            "nobody knows",
+            "something is",
+            "everything was"
+          ],
+          "examples": [
+            "Everyone is here.",
+            "Nobody knows the answer.",
+            "Something is wrong.",
+            "Everything was ready."
+          ]
+        },
+        {
+          "id": "indefinite-double-negative",
+          "name": "no double negative",
+          "summary": "Use either not ... anything or nothing, never both negative forms.",
+          "keyPoints": [
+            "I don't know anything",
+            "I know nothing",
+            "not ... nothing is wrong",
+            "adjective after the pronoun"
+          ],
+          "examples": [
+            "I don't know anything.",
+            "I know nothing.",
+            "There isn't anyone here.",
+            "I want something cold."
+          ]
+        }
+      ],
+      "theory": "theory/indefinite-pronouns.ru-RU.md",
+      "testSets": [],
+      "promptNotes": [
+        "Test some-, any-, no- and every- across people, things and places.",
+        "Test a singular verb: Everyone is here, Nobody knows.",
+        "Forbid double negatives: not 'I don't know nothing'.",
+        "Test the adjective after the pronoun: something cold, nothing special.",
+        "Test the question/negative use of any- and the statement use of some-.",
+        "Do not create a blank where some- and any- are both correct.",
+        "Distractors must be clearly wrong in the sentence.",
+        "Use A2 vocabulary and everyday situations."
+      ],
+      "validation": {
+        "cloze": {
+          "optionGroups": []
+        }
+      },
+      "group": "A2",
+      "prompts": {
+        "generation": "Each task tests one indefinite pronoun whose form depends on the sentence type and the person/thing/place meaning. Make exactly one form correct.",
+        "test": "Offer someone, anyone, no one and everyone, and let the sentence type decide.",
+        "cards": "One card, one family: people, things or places with a short example.",
+        "theoryReview": "Check the some-/any-/no- choice, the singular verb and the ban on double negatives."
+      }
     },
     {
       "id": "present-perfect",
