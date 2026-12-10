@@ -18,12 +18,13 @@ import { Label } from '@local/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@local/components/ui/select';
 import { Tabs, TabsList, TabsTrigger } from '@local/components/ui/tabs';
 import { type AiErrorCode, AiServiceError, asAiErrorCode } from '@local/features/ai/ai.errors';
+import { GenerationIcon } from '@local/features/ai/generation-icons';
 import { GenerationOverlay } from '@local/features/ai/generation-overlay';
 import { generatePackTestSet } from '@local/features/packs/pack-ai';
 import { CARD_TASK_TYPES, resolveModeSettings } from '@local/features/packs/packs.modes';
 import type { InstalledTestSet, TestMode, TestSet, TestTaskType } from '@local/features/packs/packs.schema';
 import { TestSetSchema } from '@local/features/packs/packs.schema';
-import { packTheory, selectCurrentAttempts } from '@local/features/packs/packs.selectors';
+import { packTheory, selectCurrentAttempts, selectTopicProgress } from '@local/features/packs/packs.selectors';
 import { readUiPreferences } from '@local/features/preferences/preferences.storage';
 import { isApiKeyRequired, toProviderConfig } from '@local/features/settings/settings.utils';
 import { readApiKey } from '@local/features/storage/api-key';
@@ -51,7 +52,6 @@ import {
   Plus,
   RefreshCw,
   Settings2,
-  Sparkles,
   Trash2,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
@@ -105,6 +105,7 @@ export function PageEntry() {
   const attempts = selectCurrentAttempts(attemptRows ?? [], testSetRows ?? [], activePack?.id, entryId ?? '').sort(
     (a, b) => new Date(b.completedAt).getTime() - new Date(a.completedAt).getTime(),
   );
+  const topicProgress = selectTopicProgress(attempts, testSets, entryId ?? '');
 
   const appSettings = settingsRows?.find((row) => row.id === 'app');
   const apiKey = readApiKey();
@@ -132,8 +133,8 @@ export function PageEntry() {
   const modeSets = testSets.filter((set) => set.data.mode === mode).reverse();
   const ModeIcon = MODE_ICONS[mode];
   const modeAttempts = attempts.filter((attempt) => modeSets.some((set) => set.key === attempt.testSetKey));
-  const topicMastery = attempts[0]?.score ?? null;
-  const lastModeScore = modeAttempts[0]?.score ?? null;
+  const topicMastery = topicProgress.mastery;
+  const lastModeScore = topicProgress.cycleAttempts.find((attempt) => attempt.mode === mode)?.score ?? null;
   const allowedTypes = activePack.config.generation.taskTypes;
   const selectableTypes =
     mode === 'cards' ? CARD_TASK_TYPES.filter((type) => allowedTypes.includes(type)) : allowedTypes;
@@ -518,7 +519,7 @@ export function PageEntry() {
                                 {generatingSectionId === section.id ? (
                                   <LoaderCircle className='animate-spin' />
                                 ) : (
-                                  <Sparkles />
+                                  <GenerationIcon />
                                 )}
                                 {t('start')}
                               </Button>
@@ -742,7 +743,7 @@ export function PageEntry() {
                   </div>
                 ) : (
                   <Button className='w-full' disabled={generating} onClick={startPrimary} size='lg'>
-                    {generating ? <LoaderCircle className='animate-spin' /> : <Sparkles />}
+                    {generating ? <LoaderCircle className='animate-spin' /> : <GenerationIcon />}
                     {generating ? t('generating') : primaryLabel}
                   </Button>
                 )

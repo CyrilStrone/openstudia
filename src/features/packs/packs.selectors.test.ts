@@ -3,7 +3,13 @@ import { describe, expect, it } from 'vitest';
 import type { InstalledTestSet, PackAttempt, TestMode } from './packs.schema';
 import { overallMastery, selectTopicProgress } from './packs.selectors';
 
-function attempt(id: string, score: number, completedAt: string, entryId = 'topic'): PackAttempt {
+function attempt(
+  id: string,
+  score: number,
+  completedAt: string,
+  entryId = 'topic',
+  mode: TestMode = 'test',
+): PackAttempt {
   return {
     answers: [],
     completedAt,
@@ -11,7 +17,7 @@ function attempt(id: string, score: number, completedAt: string, entryId = 'topi
     entryId,
     evaluations: [],
     id,
-    mode: 'test',
+    mode,
     packId: 'pack',
     score,
     startedAt: completedAt,
@@ -58,7 +64,9 @@ describe('selectTopicProgress', () => {
     expect(progress.mastery).toBe(80);
     expect(progress.last?.id).toBe('latest');
     expect(progress.attempts.map((item) => item.id)).toEqual(['latest', 'middle', 'first']);
+    expect(progress.cycleAttempts.map((item) => item.id)).toEqual(['latest', 'middle', 'first']);
     expect(progress.trend).toEqual([40, 60, 80]);
+    expect(progress.modes).toEqual({ cards: 0, test: 80, 'theory-review': 0 });
     expect(progress.sets.map((item) => item.key)).toEqual(['set-test', 'set-cards']);
     expect(progress.due).toBe(false);
     expect(progress.nextReviewAt).toBeNull();
@@ -93,6 +101,39 @@ describe('selectTopicProgress', () => {
 
     expect(progress.due).toBe(true);
     expect(progress.nextReviewAt).toBe('2020-01-02T00:00:00.000Z');
+    expect(progress.mastery).toBe(0);
+    expect(progress.last).toBeNull();
+    expect(progress.cycleAttempts).toEqual([]);
+    expect(progress.trend).toEqual([]);
+    expect(progress.modes).toEqual({ cards: 0, test: 0, 'theory-review': 0 });
+  });
+
+  it('counts only the current cycle and keeps the latest result per mode', () => {
+    const reviewed = {
+      ...attempt('reviewed', 80, '2020-01-05T10:00:00.000Z'),
+      review: {
+        counted: true,
+        dueAt: '2999-01-01T00:00:00.000Z',
+        ease: 2.5,
+        intervalDays: 1,
+        rating: 'good' as const,
+        reps: 1,
+        reviewedAt: '2020-01-05T10:01:00.000Z',
+      },
+    };
+    const attempts = [
+      attempt('old', 40, '2020-01-01T10:00:00.000Z'),
+      reviewed,
+      attempt('cards', 60, '2020-01-06T10:00:00.000Z', 'topic', 'cards'),
+    ];
+
+    const progress = selectTopicProgress(attempts, [], 'topic');
+
+    expect(progress.due).toBe(false);
+    expect(progress.cycleAttempts.map((item) => item.id)).toEqual(['cards', 'reviewed']);
+    expect(progress.mastery).toBe(60);
+    expect(progress.modes).toEqual({ cards: 60, test: 80, 'theory-review': 0 });
+    expect(progress.trend).toEqual([80, 60]);
   });
 });
 

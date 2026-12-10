@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { rubricPoints } from './practice.rubric';
+import { rubricPoints } from './rubric';
 
 describe('rubricPoints', () => {
   it('splits an inline numbered rubric', () => {

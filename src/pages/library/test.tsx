@@ -18,6 +18,7 @@ import { isApiKeyRequired, toProviderConfig } from '@local/features/settings/set
 import { readApiKey } from '@local/features/storage/api-key';
 import { useStorage } from '@local/features/storage/storage.provider';
 import { useSubject } from '@local/features/subjects/subject.provider';
+import { formatPrompt } from '@local/lib/prompt';
 import { cn, localizedText } from '@local/lib/utils';
 
 import { useLiveQuery } from '@tanstack/react-db';
@@ -356,15 +357,14 @@ export function PagePackTest() {
               const answer = answers[task.id];
               const show = submitted || (sequential && checked && task.type !== 'open-response');
               const taskIndex = sequential ? step : index;
+              const prompt = formatPrompt(task.prompt ?? t('clozePrompt'));
 
               return (
                 <Card className={cn('relative overflow-hidden', large && 'shadow-sm')} key={task.id}>
                   <div aria-hidden className='surface-grid pointer-events-none absolute inset-0 opacity-40' />
                   <CardHeader className='relative'>
-                    <CardTitle className={cn('text-base leading-7', large && 'text-lg')}>
-                      {large
-                        ? (task.prompt ?? t('clozePrompt'))
-                        : `${taskIndex + 1}. ${task.prompt ?? t('clozePrompt')}`}
+                    <CardTitle className={cn('text-base leading-7 whitespace-pre-line', large && 'text-lg')}>
+                      {large ? prompt : `${taskIndex + 1}. ${prompt}`}
                     </CardTitle>
                   </CardHeader>
                   <CardContent className='relative space-y-3'>

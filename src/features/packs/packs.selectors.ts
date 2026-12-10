@@ -1,6 +1,12 @@
-import type { InstalledPack, InstalledTestSet, PackAttempt, PackGroup } from '@local/features/packs/packs.schema';
+import type {
+  InstalledPack,
+  InstalledTestSet,
+  PackAttempt,
+  PackGroup,
+  TestMode,
+} from '@local/features/packs/packs.schema';
 
-import { isReviewDue, latestReviewForEntry } from './packs.review';
+import { isReviewDue, latestReviewForEntry, reviewCycleStart } from './packs.review';
 
 /**
  * Attempts that still belong to a test set of the installed pack.
@@ -27,16 +33,22 @@ export function groupTitle(group: PackGroup) {
   return group.title ?? group.id;
 }
 
+export const TOPIC_MODES: TestMode[] = ['test', 'cards', 'theory-review'];
+
 export interface TopicProgress {
-  /** Attempts for the entry, newest first. */
+  /** Attempts for the entry, newest first, for lifetime counters. */
   attempts: PackAttempt[];
+  /** Attempts of the current review cycle, newest first; empty once the review is due. */
+  cycleAttempts: PackAttempt[];
   due: boolean;
   last: PackAttempt | null;
   mastery: number | null;
+  /** Latest result per mode inside the current cycle; 0 when the mode was not practised. */
+  modes: Record<TestMode, number>;
   nextReviewAt: string | null;
   /** Test sets installed for the entry. */
   sets: InstalledTestSet[];
-  /** Scores of the latest attempts, oldest first, for the mini chart. */
+  /** Scores of the current cycle, oldest first, for the mini chart. */
   trend: number[];
 }
 
@@ -49,17 +61,29 @@ export function selectTopicProgress(
   const entryAttempts = attempts
     .filter((attempt) => attempt.entryId === entryId)
     .sort((a, b) => new Date(b.completedAt).getTime() - new Date(a.completedAt).getTime());
-  const last = entryAttempts[0] ?? null;
   const review = latestReviewForEntry(entryAttempts, entryId);
+  const due = isReviewDue(review);
+  const cycleStart = reviewCycleStart(entryAttempts, entryId);
+
+  const cycleAttempts = (
+    cycleStart ? entryAttempts.filter((attempt) => new Date(attempt.completedAt) >= cycleStart) : entryAttempts
+  ).filter(() => !due);
+
+  const last = cycleAttempts[0] ?? null;
+  const modes = Object.fromEntries(
+    TOPIC_MODES.map((mode) => [mode, cycleAttempts.find((attempt) => attempt.mode === mode)?.score ?? 0]),
+  ) as Record<TestMode, number>;
 
   return {
     attempts: entryAttempts,
-    due: isReviewDue(review),
+    cycleAttempts,
+    due,
     last,
-    mastery: last?.score ?? null,
+    mastery: due ? 0 : (last?.score ?? null),
+    modes,
     nextReviewAt: review?.dueAt ?? null,
     sets: testSets.filter((set) => set.entryId === entryId),
-    trend: entryAttempts
+    trend: cycleAttempts
       .slice(0, 8)
       .reverse()
       .map((attempt) => attempt.score),

@@ -1,4 +1,5 @@
 import { type AiProviderConfig, callStructured } from '@local/features/ai/ai.client';
+import { rubricPoints } from '@local/lib/rubric';
 
 import { z } from 'zod';
 
@@ -45,7 +46,8 @@ const TASK_RULES: Record<TestTask['type'], string> = {
     'a sentence/text with {{blankId}} placeholders and matching blanks; every blank has its own options and exactly one correct answer. Fill every blank mentally and re-read the completed sentence: the form must agree with its subject in context. The explanation must describe the same form as the answer.',
   'spot-error':
     'split a short sentence into 3-6 consecutive segments of 1-6 words each, in reading order, keeping punctuation inside segments; mark exactly one segment as an error and the rest as correct.',
-  'open-response': 'one prompt and a clear rubric for grading; no expected answer.',
+  'open-response':
+    'one self-contained prompt and a grading rubric for the expected answer; no expected answer field. Keep the instruction to 1-2 sentences, then put each speaker turn or sentence of a long prompt on its own line using "\\n". The rubric is a numbered list with one criterion per line ("1. ...", "2. ...", 3-5 points).',
 };
 
 const LEVEL_GUIDANCE: Record<string, string> = {
@@ -139,6 +141,10 @@ function validateTask(task: TestTask, section: PackSection) {
       task.segments.some((segment) => !segment.error),
       'Spot-error needs at least one correct segment.',
     );
+  }
+
+  if (task.type === 'open-response') {
+    assert(rubricPoints(task.rubric).length >= 2, 'An open-response rubric needs at least two criteria.');
   }
 }
 
@@ -276,6 +282,7 @@ ${input.taskTypes.map((type) => `- "${type}": ${TASK_RULES[type]}`).join('\n')}
 - Do not repeat a task.
 - Keep task ids unique.
 - Rubrics for open-response tasks are in ${languageName(input.explanationLanguage)}.
+- For an open-response task, put every dialogue turn and every sentence of a long prompt on its own line using "\\n".
 - In explanations, refer to options by their 1-based position in the options list (1, 2, 3, ...), never by ids or letters.
 - Explanations are short and in ${languageName(input.explanationLanguage)}.
 

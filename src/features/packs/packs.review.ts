@@ -91,6 +91,16 @@ export function latestReviewForEntry(
 }
 
 /**
+ * Local day on which the current review cycle started. Everything older than
+ * that day belongs to the previous cycle and must not count as current progress.
+ * Null while the topic has no counted review at all.
+ */
+export function reviewCycleStart(attempts: PackAttempt[], entryId: string): Date | null {
+  const latest = countedAttempts(attempts, entryId)[0];
+  return latest ? startOfLocalDay(new Date(latest.completedAt)) : null;
+}
+
+/**
  * The first rated review of the local day counts. Changing the rating on the
  * same attempt still counts, so it is excluded from the "already reviewed" check.
  */

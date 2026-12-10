@@ -5,12 +5,12 @@ import { Button } from '@local/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@local/components/ui/card';
 import { Textarea } from '@local/components/ui/textarea';
 import { type AiErrorCode, AiServiceError, asAiErrorCode } from '@local/features/ai/ai.errors';
-import { rubricPoints } from '@local/features/practice/practice.rubric';
 import { evaluatePractice } from '@local/features/practice/practice-ai';
 import { isApiKeyRequired, toProviderConfig } from '@local/features/settings/settings.utils';
 import { readApiKey } from '@local/features/storage/api-key';
 import { useStorage } from '@local/features/storage/storage.provider';
 import { useSubject } from '@local/features/subjects/subject.provider';
+import { rubricPoints } from '@local/lib/rubric';
 
 import { useLiveQuery } from '@tanstack/react-db';
 import { Link, useParams } from '@tanstack/react-router';

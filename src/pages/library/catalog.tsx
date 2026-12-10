@@ -6,7 +6,12 @@ import { Input } from '@local/components/ui/input';
 import { Progress } from '@local/components/ui/progress';
 import type { PackCatalogEntry } from '@local/features/packs/packs.schema';
 import type { TopicProgress } from '@local/features/packs/packs.selectors';
-import { groupTitle, selectCurrentAttempts, selectTopicProgress } from '@local/features/packs/packs.selectors';
+import {
+  groupTitle,
+  selectCurrentAttempts,
+  selectTopicProgress,
+  TOPIC_MODES,
+} from '@local/features/packs/packs.selectors';
 import { MiniTrend, TOPIC_STATUS_VARIANT, topicStatus } from '@local/features/packs/topic-progress';
 import { useStorage } from '@local/features/storage/storage.provider';
 import { useSubject } from '@local/features/subjects/subject.provider';
@@ -208,11 +213,20 @@ function TopicCard({ entry, progress }: { entry: PackCatalogEntry; progress: Top
           <Progress className='h-1.5' value={progress.mastery ?? 0} />
         </div>
 
+        <div className='flex flex-wrap gap-1.5' title={t('modeBadgesHint')}>
+          {TOPIC_MODES.map((mode) => (
+            <Badge className='gap-1 font-normal' key={mode} variant='outline'>
+              <span className='text-muted-foreground'>{t(`modeBadges.${mode}`)}</span>
+              <span className='font-semibold tabular-nums'>{progress.modes[mode]}%</span>
+            </Badge>
+          ))}
+        </div>
+
         <div className='space-y-1 text-xs text-muted-foreground'>
-          {progress.attempts.length > 0 || progress.sets.length > 0 ? (
+          {progress.cycleAttempts.length > 0 || progress.sets.length > 0 ? (
             <>
               <p>
-                {t('attemptsCount', { count: progress.attempts.length })} ·{' '}
+                {t('attemptsCount', { count: progress.cycleAttempts.length })} ·{' '}
                 {t('setsCount', { count: progress.sets.length })}
               </p>
               <p className={progress.last ? 'font-medium text-foreground' : undefined}>
