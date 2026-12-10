@@ -195,7 +195,7 @@ export function PageCatalog() {
 
 function TopicCard({ entry, progress }: { entry: PackCatalogEntry; progress: TopicProgress }) {
   const { t, i18n } = useTranslation('translation', { keyPrefix: 'catalog' });
-  const status = topicStatus(progress.mastery);
+  const status = progress.due ? 'due' : topicStatus(progress.mastery);
 
   return (
     <Card

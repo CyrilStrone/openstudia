@@ -2,15 +2,16 @@ import { Badge } from '@local/components/ui/badge';
 
 import type { ComponentProps } from 'react';
 
-export type TopicStatus = 'new' | 'needs_review' | 'developing' | 'good' | 'strong' | 'mastered';
+export type TopicStatus = 'new' | 'weak' | 'due' | 'developing' | 'good' | 'strong' | 'mastered';
 
 export const TOPIC_STATUS_VARIANT: Record<TopicStatus, ComponentProps<typeof Badge>['variant']> = {
   developing: 'secondary',
+  due: 'warning',
   good: 'secondary',
   mastered: 'success',
-  needs_review: 'warning',
   new: 'outline',
   strong: 'default',
+  weak: 'warning',
 };
 
 export function topicStatus(value: number | null): TopicStatus {
@@ -19,7 +20,7 @@ export function topicStatus(value: number | null): TopicStatus {
   if (value >= 75) return 'strong';
   if (value >= 60) return 'good';
   if (value >= 40) return 'developing';
-  return 'needs_review';
+  return 'weak';
 }
 
 /** Sparkline of the latest topic scores, oldest first. */

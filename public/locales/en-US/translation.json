@@ -1155,7 +1155,8 @@
     },
     "status": {
       "new": "Not started",
-      "needs_review": "Needs review",
+      "weak": "Weak",
+      "due": "Due",
       "developing": "Developing",
       "good": "Good",
       "strong": "Strong",
