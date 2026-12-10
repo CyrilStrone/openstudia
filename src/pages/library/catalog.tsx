@@ -2,6 +2,7 @@ import { PageHeader } from '@local/components/page-header';
 import { Badge } from '@local/components/ui/badge';
 import { Button } from '@local/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@local/components/ui/card';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@local/components/ui/collapsible';
 import { Input } from '@local/components/ui/input';
 import { Progress } from '@local/components/ui/progress';
 import type { PackCatalogEntry } from '@local/features/packs/packs.schema';
@@ -21,7 +22,7 @@ import { cn, formatDate } from '@local/lib/utils';
 
 import { useLiveQuery } from '@tanstack/react-db';
 import { Link } from '@tanstack/react-router';
-import { BookOpen, ChevronRight, LibraryBig, Search } from 'lucide-react';
+import { BookOpen, ChevronDown, ChevronRight, LibraryBig, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -35,6 +36,7 @@ export function PageCatalog() {
   const { data: attemptRows } = useLiveQuery((q) => q.from({ attempt: packAttempts }));
   const [query, setQuery] = useState('');
   const [view, setView] = useState<CatalogView>('all');
+  const [closedGroups, setClosedGroups] = useState<Record<string, boolean>>({});
 
   const groups = useMemo(() => [...(activePack?.config.groups ?? [])].sort((a, b) => a.order - b.order), [activePack]);
 
@@ -168,23 +170,48 @@ export function PageCatalog() {
         <div className='space-y-8'>
           {visibleGroups.map((group) => {
             const groupEntries = orderedEntries.filter((entry) => entry.group === group.id);
+            const open = !closedGroups[group.id];
 
             return (
-              <section className='space-y-3' key={group.id}>
-                <div className='flex items-center gap-3'>
-                  <LibraryBig className='size-4 text-primary' />
-                  <h2 className='text-xl font-semibold tracking-tight'>{groupTitle(group)}</h2>
-                  <Badge variant='outline'>{groupEntries.length}</Badge>
-                </div>
+              <Collapsible
+                asChild
+                key={group.id}
+                onOpenChange={(next) => setClosedGroups((current) => ({ ...current, [group.id]: !next }))}
+                open={open}
+              >
+                <section className='space-y-3'>
+                  <h2 className='text-xl font-semibold tracking-tight'>
+                    <CollapsibleTrigger asChild>
+                      <button
+                        aria-controls={`catalog-group-${group.id}`}
+                        className='flex w-full items-center gap-3 rounded-lg text-left outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2'
+                        type='button'
+                      >
+                        <LibraryBig aria-hidden className='size-4 shrink-0 text-primary' />
+                        <span className='truncate'>{groupTitle(group)}</span>
+                        <Badge variant='outline'>{groupEntries.length}</Badge>
+                        <ChevronDown
+                          aria-hidden
+                          className={cn(
+                            'ml-auto size-4 shrink-0 text-muted-foreground motion-safe:transition-transform',
+                            !open && '-rotate-90',
+                          )}
+                        />
+                      </button>
+                    </CollapsibleTrigger>
+                  </h2>
 
-                <div className='grid gap-4 sm:grid-cols-2'>
-                  {groupEntries.map((entry) => {
-                    const progress = progressByEntry.get(entry.id);
+                  <CollapsibleContent id={`catalog-group-${group.id}`}>
+                    <div className='grid gap-4 sm:grid-cols-2'>
+                      {groupEntries.map((entry) => {
+                        const progress = progressByEntry.get(entry.id);
 
-                    return progress ? <TopicCard entry={entry} key={entry.id} progress={progress} /> : null;
-                  })}
-                </div>
-              </section>
+                        return progress ? <TopicCard entry={entry} key={entry.id} progress={progress} /> : null;
+                      })}
+                    </div>
+                  </CollapsibleContent>
+                </section>
+              </Collapsible>
             );
           })}
         </div>
