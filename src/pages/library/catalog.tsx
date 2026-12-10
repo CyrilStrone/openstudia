@@ -8,6 +8,7 @@ import type { PackCatalogEntry } from '@local/features/packs/packs.schema';
 import type { TopicProgress } from '@local/features/packs/packs.selectors';
 import {
   groupTitle,
+  packTheory,
   selectCurrentAttempts,
   selectTopicProgress,
   TOPIC_MODES,
@@ -15,6 +16,7 @@ import {
 import { MiniTrend, TOPIC_STATUS_VARIANT, topicStatus } from '@local/features/packs/topic-progress';
 import { useStorage } from '@local/features/storage/storage.provider';
 import { useSubject } from '@local/features/subjects/subject.provider';
+import { parseTheorySections } from '@local/features/theory/theory-sections';
 import { cn, formatDate } from '@local/lib/utils';
 
 import { useLiveQuery } from '@tanstack/react-db';
@@ -46,12 +48,29 @@ export function PageCatalog() {
     [activePack?.id, testSetRows],
   );
 
+  const theorySectionsByEntry = useMemo(() => {
+    const map = new Map<string, string[]>();
+    if (!activePack) return map;
+
+    for (const entry of activePack.config.catalog) {
+      map.set(
+        entry.id,
+        parseTheorySections(packTheory(activePack, entry.id), entry.title).map((section) => section.id),
+      );
+    }
+
+    return map;
+  }, [activePack]);
+
   const progressByEntry = useMemo(
     () =>
       new Map(
-        (activePack?.config.catalog ?? []).map((entry) => [entry.id, selectTopicProgress(attempts, sets, entry.id)]),
+        (activePack?.config.catalog ?? []).map((entry) => [
+          entry.id,
+          selectTopicProgress(attempts, sets, entry.id, theorySectionsByEntry.get(entry.id) ?? []),
+        ]),
       ),
-    [activePack, attempts, sets],
+    [activePack, attempts, sets, theorySectionsByEntry],
   );
 
   const dueCount = useMemo(

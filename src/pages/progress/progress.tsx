@@ -4,9 +4,15 @@ import { Badge } from '@local/components/ui/badge';
 import { Button } from '@local/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@local/components/ui/card';
 import type { TestMode } from '@local/features/packs/packs.schema';
-import { overallMastery, selectCurrentAttempts, selectTopicProgress } from '@local/features/packs/packs.selectors';
+import {
+  overallMastery,
+  packTheory,
+  selectCurrentAttempts,
+  selectTopicProgress,
+} from '@local/features/packs/packs.selectors';
 import { useStorage } from '@local/features/storage/storage.provider';
 import { useSubject } from '@local/features/subjects/subject.provider';
+import { parseTheorySections } from '@local/features/theory/theory-sections';
 import { formatDate } from '@local/lib/utils';
 
 import { useLiveQuery } from '@tanstack/react-db';
@@ -42,7 +48,12 @@ export function PageProgress() {
     const sets = testSetRowsList.filter((set) => set.packId === activePack.id);
     return activePack.config.catalog.map((entry) => ({
       entry,
-      progress: selectTopicProgress(attempts, sets, entry.id),
+      progress: selectTopicProgress(
+        attempts,
+        sets,
+        entry.id,
+        parseTheorySections(packTheory(activePack, entry.id), entry.title).map((section) => section.id),
+      ),
     }));
   }, [activePack, attempts, testSetRowsList]);
 

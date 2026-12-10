@@ -27,12 +27,13 @@ function attempt(
   };
 }
 
-function testSet(entryId: string, key: string, mode: TestMode): InstalledTestSet {
+function testSet(entryId: string, key: string, mode: TestMode, sectionId?: string): InstalledTestSet {
   return {
     data: {
       id: key,
       mode,
       schemaVersion: 1,
+      ...(sectionId ? { sectionId } : {}),
       tasks: [],
       title: { 'en-US': 'Set', 'ru-RU': 'Набор' },
       version: '1',
@@ -134,6 +135,22 @@ describe('selectTopicProgress', () => {
     expect(progress.mastery).toBe(60);
     expect(progress.modes).toEqual({ cards: 60, test: 80, 'theory-review': 0 });
     expect(progress.trend).toEqual([80, 60]);
+  });
+
+  it('scores theory by section coverage instead of the last section', () => {
+    const sets = [
+      testSet('topic', 'set-s1', 'theory-review', 'section-1'),
+      testSet('topic', 'set-s2', 'theory-review', 'section-2'),
+    ];
+    const attempts = [
+      { ...attempt('s1', 100, '2020-01-01T10:00:00.000Z', 'topic', 'theory-review'), testSetKey: 'set-s1' },
+      { ...attempt('s2', 60, '2020-01-02T10:00:00.000Z', 'topic', 'theory-review'), testSetKey: 'set-s2' },
+    ];
+
+    const progress = selectTopicProgress(attempts, sets, 'topic', ['section-1', 'section-2', 'section-3']);
+
+    expect(progress.modes['theory-review']).toBe(53);
+    expect(progress.mastery).toBe(53);
   });
 });
 

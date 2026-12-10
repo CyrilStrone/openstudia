@@ -105,7 +105,6 @@ export function PageEntry() {
   const attempts = selectCurrentAttempts(attemptRows ?? [], testSetRows ?? [], activePack?.id, entryId ?? '').sort(
     (a, b) => new Date(b.completedAt).getTime() - new Date(a.completedAt).getTime(),
   );
-  const topicProgress = selectTopicProgress(attempts, testSets, entryId ?? '');
 
   const appSettings = settingsRows?.find((row) => row.id === 'app');
   const apiKey = readApiKey();
@@ -129,10 +128,19 @@ export function PageEntry() {
   }
 
   const fullTheory = stripPracticeSections(packTheory(activePack, entry.id));
-  const sections = mode === 'theory-review' ? parseTheorySections(fullTheory, entry.title) : [];
+  const theorySections = parseTheorySections(fullTheory, entry.title);
+  const sections = mode === 'theory-review' ? theorySections : [];
+  const topicProgress = selectTopicProgress(
+    attempts,
+    testSets,
+    entry.id,
+    theorySections.map((theorySection) => theorySection.id),
+  );
   const modeSets = testSets.filter((set) => set.data.mode === mode).reverse();
   const ModeIcon = MODE_ICONS[mode];
-  const modeAttempts = attempts.filter((attempt) => modeSets.some((set) => set.key === attempt.testSetKey));
+  const modeAttempts = topicProgress.cycleAttempts.filter((attempt) =>
+    modeSets.some((set) => set.key === attempt.testSetKey),
+  );
   const topicMastery = topicProgress.mastery;
   const lastModeScore = topicProgress.cycleAttempts.find((attempt) => attempt.mode === mode)?.score ?? null;
   const allowedTypes = activePack.config.generation.taskTypes;
@@ -156,7 +164,9 @@ export function PageEntry() {
   >();
   for (const section of sections) {
     const sectionSets = modeSets.filter((set) => set.data.sectionId === section.id);
-    const sectionAttempts = attempts.filter((attempt) => sectionSets.some((set) => set.key === attempt.testSetKey));
+    const sectionAttempts = topicProgress.cycleAttempts.filter((attempt) =>
+      sectionSets.some((set) => set.key === attempt.testSetKey),
+    );
     const pending = sectionSets.find((set) => !sectionAttempts.some((attempt) => attempt.testSetKey === set.key));
     sectionStats.set(section.id, {
       attempts: sectionAttempts.length,

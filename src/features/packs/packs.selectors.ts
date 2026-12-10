@@ -43,7 +43,11 @@ export interface TopicProgress {
   due: boolean;
   last: PackAttempt | null;
   mastery: number | null;
-  /** Latest result per mode inside the current cycle; 0 when the mode was not practised. */
+  /**
+   * Result per mode inside the current cycle. Test and cards use the latest
+   * attempt; theory averages the best score of every theory section, so an
+   * untouched section lowers the number instead of being ignored.
+   */
   modes: Record<TestMode, number>;
   nextReviewAt: string | null;
   /** Test sets installed for the entry. */
@@ -57,6 +61,7 @@ export function selectTopicProgress(
   attempts: PackAttempt[],
   testSets: InstalledTestSet[],
   entryId: string,
+  theorySectionIds: string[] = [],
 ): TopicProgress {
   const entryAttempts = attempts
     .filter((attempt) => attempt.entryId === entryId)
@@ -74,12 +79,30 @@ export function selectTopicProgress(
     TOPIC_MODES.map((mode) => [mode, cycleAttempts.find((attempt) => attempt.mode === mode)?.score ?? 0]),
   ) as Record<TestMode, number>;
 
+  const theoryAttempts = cycleAttempts.filter((attempt) => attempt.mode === 'theory-review');
+  const sectionIdBySetKey = new Map(
+    testSets
+      .filter((set) => set.entryId === entryId && set.data.mode === 'theory-review' && set.data.sectionId)
+      .map((set) => [set.key, set.data.sectionId as string]),
+  );
+
+  if (theorySectionIds.length > 0 && sectionIdBySetKey.size > 0) {
+    const theoryScore = theorySectionIds.reduce((sum, sectionId) => {
+      const scores = theoryAttempts
+        .filter((attempt) => sectionIdBySetKey.get(attempt.testSetKey) === sectionId)
+        .map((attempt) => attempt.score);
+      return sum + (scores.length > 0 ? Math.max(...scores) : 0);
+    }, 0);
+
+    modes['theory-review'] = Math.round(theoryScore / theorySectionIds.length);
+  }
+
   return {
     attempts: entryAttempts,
     cycleAttempts,
     due,
     last,
-    mastery: due ? 0 : (last?.score ?? null),
+    mastery: due ? 0 : last ? modes[last.mode] : null,
     modes,
     nextReviewAt: review?.dueAt ?? null,
     sets: testSets.filter((set) => set.entryId === entryId),
@@ -91,8 +114,9 @@ export function selectTopicProgress(
 }
 
 /**
- * Overall mastery of the whole catalog. A topic counts with its latest score,
- * and untried topics count as 0%, so the number grows only as topics are covered.
+ * Overall mastery of the whole catalog. A topic counts with its current
+ * mastery; untried and overdue topics count as 0%, so the number reflects what
+ * is actually confirmed right now.
  */
 export function overallMastery(scores: Array<number | null>) {
   if (scores.length === 0) return null;

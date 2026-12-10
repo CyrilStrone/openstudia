@@ -1170,7 +1170,7 @@
     "modeMasteryValue": "Mode mastery: {{value}}%",
     "modeMasteryHint": "Average of the last 3 attempts in this mode.",
     "topicMasteryValue": "Topic mastery: {{value}}%",
-    "topicMasteryHint": "Score of the latest attempt in the current review cycle; 0% once the review is due.",
+    "topicMasteryHint": "Result of the latest mode in the current review cycle; theory averages all sections, and it is 0% once the review is due.",
     "lastMode": "Latest in this mode",
     "parametersHint": "Applied to newly generated sets.",
     "level": "Level",
@@ -1208,7 +1208,7 @@
       "cards": "Cards",
       "theory-review": "Theory"
     },
-    "modeBadgesHint": "Latest score in each mode for the current review cycle. It resets after the review date.",
+    "modeBadgesHint": "Result of each mode in the current cycle: test and cards use the latest attempt, theory averages all sections. It resets after the review date.",
     "noSets": "No sets yet.",
     "tasksCount": "Tasks: {{count}}",
     "start": "Start",
