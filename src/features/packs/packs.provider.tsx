@@ -1,3 +1,4 @@
+import { logger } from '@local/core/logger';
 import { useStorage } from '@local/features/storage/storage.provider';
 
 import { createContext, type PropsWithChildren, useCallback, useContext, useEffect, useState } from 'react';
@@ -33,6 +34,7 @@ export function ProviderPacks({ children }: PropsWithChildren) {
     try {
       setManifest(await loadManifest(sourceUrl));
     } catch (reason) {
+      logger.error('Failed to load the content manifest', reason);
       setManifest(null);
       setError(reason instanceof Error ? reason.message : String(reason));
     } finally {
@@ -64,6 +66,7 @@ export function ProviderPacks({ children }: PropsWithChildren) {
     try {
       setManifest(await loadManifest(next));
     } catch (reason) {
+      logger.error('Failed to apply the content source', reason);
       setError(reason instanceof Error ? reason.message : String(reason));
     } finally {
       setLoading(false);
@@ -77,6 +80,7 @@ export function ProviderPacks({ children }: PropsWithChildren) {
       try {
         await installPack(storage, sourceUrl, pack);
       } catch (reason) {
+        logger.error('Failed to install a pack', reason);
         setError(reason instanceof Error ? reason.message : String(reason));
       } finally {
         setInstallingId(null);
@@ -92,6 +96,7 @@ export function ProviderPacks({ children }: PropsWithChildren) {
       try {
         await uninstallPack(storage, packId);
       } catch (reason) {
+        logger.error('Failed to remove a pack', reason);
         setError(reason instanceof Error ? reason.message : String(reason));
       } finally {
         setInstallingId(null);

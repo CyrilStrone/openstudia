@@ -1102,7 +1102,8 @@
     "title": "Something went wrong",
     "text": "Try reloading the page. Your tests, cards, and results are stored locally.",
     "reload": "Reload",
-    "resetCache": "Clear cache and reload"
+    "resetCache": "Clear cache and reload",
+    "details": "Technical details"
   },
   "content": {
     "loading": "Loading materials…",
@@ -1259,6 +1260,7 @@
     "availableHint": "Packs from the public content repository.",
     "empty": "Nothing installed yet. Add a course from the available list.",
     "loading": "Loading catalog…",
+    "errorDetails": "Technical details",
     "noPacks": "No packs available yet.",
     "refresh": "Refresh catalog",
     "install": "Install",

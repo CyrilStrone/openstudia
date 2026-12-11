@@ -175,6 +175,7 @@ function PackCard({
 export function PageLibrary() {
   const { t } = useTranslation('translation', { keyPrefix: 'library' });
   const { t: tCommon } = useTranslation('translation', { keyPrefix: 'common' });
+  const { t: tContent } = useTranslation('translation', { keyPrefix: 'content' });
   const { packs } = useStorage();
   const { data: installedRows } = useLiveQuery((q) => q.from({ pack: packs }));
   const { activeId, clearSubject, selectSubject } = useSubject();
@@ -204,8 +205,18 @@ export function PageLibrary() {
       <PageHeader description={t('subtitle')} title={t('title')} />
 
       {error && (
-        <div className='rounded-xl border border-destructive/30 bg-destructive/5 p-3 text-sm break-words text-destructive'>
-          {error}
+        <div className='rounded-xl border border-destructive/30 bg-destructive/5 p-4 text-sm'>
+          <p className='font-medium text-destructive'>{tContent('errorTitle')}</p>
+          <p className='mt-1 text-muted-foreground'>{tContent('errorText')}</p>
+          <details className='mt-2'>
+            <summary className='cursor-pointer text-xs text-muted-foreground select-none'>{t('errorDetails')}</summary>
+            <pre className='mt-1 max-h-40 overflow-auto rounded-lg bg-muted p-2 text-xs whitespace-pre-wrap'>
+              {error}
+            </pre>
+          </details>
+          <Button className='mt-3' onClick={() => void refresh()} size='sm' variant='outline'>
+            {tContent('retry')}
+          </Button>
         </div>
       )}
 

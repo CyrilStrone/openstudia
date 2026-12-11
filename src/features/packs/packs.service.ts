@@ -1,3 +1,4 @@
+import { logger } from '@local/core/logger';
 import type { AppStorage } from '@local/features/storage/storage.collections';
 
 import {
@@ -29,14 +30,50 @@ function resolveUrl(base: string, path: string) {
   return new URL(path, base).toString();
 }
 
+const FETCH_TIMEOUT_MS = 15_000;
+
+function fetchErrorMessage(reason: unknown, url: string) {
+  if (reason instanceof DOMException && (reason.name === 'TimeoutError' || reason.name === 'AbortError')) {
+    return `Request timed out after ${FETCH_TIMEOUT_MS / 1000}s: ${url}`;
+  }
+
+  if (reason instanceof TypeError) {
+    return `Network request failed: ${url}`;
+  }
+
+  return `Request failed: ${url} (${reason instanceof Error ? reason.message : String(reason)})`;
+}
+
 async function fetchText(url: string) {
-  const response = await fetch(url, { cache: 'no-cache' });
-  if (!response.ok) throw new Error(`HTTP ${response.status}: ${url}`);
+  let response: Response;
+
+  try {
+    response = await fetch(url, { cache: 'no-cache', signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
+  } catch (reason) {
+    const message = fetchErrorMessage(reason, url);
+    logger.error(message, reason);
+    throw new Error(message);
+  }
+
+  if (!response.ok) {
+    const message = `HTTP ${response.status} ${response.statusText || 'error'}: ${url}`;
+    logger.error(message);
+    throw new Error(message);
+  }
+
   return response.text();
 }
 
 async function fetchJson(url: string) {
-  return JSON.parse(await fetchText(url));
+  const text = await fetchText(url);
+
+  try {
+    return JSON.parse(text);
+  } catch (reason) {
+    const message = `Invalid JSON: ${url}`;
+    logger.error(message, reason);
+    throw new Error(message);
+  }
 }
 
 export async function loadManifest(sourceUrl: string) {

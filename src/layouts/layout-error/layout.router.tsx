@@ -1,27 +1,27 @@
 import { Button } from '@local/components/ui/button';
 import { logger } from '@local/core/logger';
 
-import { CatchBoundary } from '@tanstack/react-router';
-import type * as React from 'react';
+import { CatchBoundary, type ErrorComponentProps } from '@tanstack/react-router';
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { clearAppCache, isChunkLoadError, recoverFromStaleCache } from './layout.recovery';
-import type { ILayoutErrorRouter } from './layout.types';
+import { isChunkLoadError, recoverFromStaleCache, resetCacheAndReload } from './layout.recovery';
 
-export function LayoutErrorRouter(): React.ReactElement<ILayoutErrorRouter> {
+export function LayoutErrorRouter({ error }: Partial<ErrorComponentProps>) {
   const { t } = useTranslation('translation', { keyPrefix: 'boundary' });
 
-  const resetCache = async () => {
-    await clearAppCache();
-    window.location.reload();
-  };
+  useEffect(() => {
+    if (!error) return;
+
+    logger.error('Route error', error);
+    if (isChunkLoadError(error)) void recoverFromStaleCache();
+  }, [error]);
 
   return (
     <CatchBoundary
       getResetKey={() => 'reset'}
-      onCatch={(error) => {
-        logger.error(error);
-        if (isChunkLoadError(error)) void recoverFromStaleCache();
+      onCatch={(caught) => {
+        logger.error('Error screen failed', caught);
       }}
     >
       <main className='flex min-h-screen items-center justify-center bg-background p-6'>
@@ -31,9 +31,17 @@ export function LayoutErrorRouter(): React.ReactElement<ILayoutErrorRouter> {
           </div>
           <h1 className='text-xl font-semibold'>{t('title')}</h1>
           <p className='mt-2 text-sm text-muted-foreground'>{t('text')}</p>
+          {error?.message && (
+            <details className='mt-4 text-left'>
+              <summary className='cursor-pointer text-xs text-muted-foreground select-none'>{t('details')}</summary>
+              <pre className='mt-2 max-h-32 overflow-auto rounded-lg bg-muted p-3 text-xs whitespace-pre-wrap text-muted-foreground'>
+                {error.message}
+              </pre>
+            </details>
+          )}
           <div className='mt-6 flex flex-wrap justify-center gap-2'>
             <Button onClick={() => window.location.reload()}>{t('reload')}</Button>
-            <Button onClick={() => void resetCache()} variant='outline'>
+            <Button onClick={() => void resetCacheAndReload()} variant='outline'>
               {t('resetCache')}
             </Button>
           </div>

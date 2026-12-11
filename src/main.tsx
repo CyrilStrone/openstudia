@@ -4,6 +4,7 @@ import '@local/index.css';
 import App from '@local/app';
 import { ClassSw } from '@local/classes/class-sw';
 import { env } from '@local/core/envs';
+import { installGlobalErrorHandlers } from '@local/core/errors/global';
 import { logger } from '@local/core/logger';
 
 import '@fontsource/inter/400.css';
@@ -15,6 +16,8 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 
 export const swService = new ClassSw();
+
+installGlobalErrorHandlers();
 
 try {
   swService.init({
