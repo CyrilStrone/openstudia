@@ -8,7 +8,6 @@ import { Label } from '@local/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@local/components/ui/select';
 import { Tabs, TabsList, TabsTrigger } from '@local/components/ui/tabs';
 import { type AiErrorCode, AiServiceError, asAiErrorCode } from '@local/features/ai/ai.errors';
-import { GenerationIcon } from '@local/features/ai/generation-icons';
 import { GenerationOverlay } from '@local/features/ai/generation-overlay';
 import {
   type PracticeDirection,
@@ -339,7 +338,7 @@ export function PagePractice() {
 
             {providerReady ? (
               <Button className='w-full' disabled={blocked} onClick={() => void generate()} size='lg'>
-                {generating ? <LoaderCircle className='animate-spin' /> : <GenerationIcon />}
+                {generating ? <LoaderCircle className='animate-spin' /> : <WandSparkles />}
                 {generating ? t('generating') : t('generate')}
               </Button>
             ) : (
