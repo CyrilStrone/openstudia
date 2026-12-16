@@ -91,13 +91,32 @@ export function latestReviewForEntry(
 }
 
 /**
- * Local day on which the current review cycle started. Everything older than
- * that day belongs to the previous cycle and must not count as current progress.
- * Null while the topic has no counted review at all.
+ * Start of the current review cycle. Progress accumulates until a due date is
+ * actually reached; reviewing early does not reset it. Once a due date passes,
+ * the next cycle starts at that due date. Null while no due date has passed.
  */
-export function reviewCycleStart(attempts: PackAttempt[], entryId: string): Date | null {
-  const latest = countedAttempts(attempts, entryId)[0];
-  return latest ? startOfLocalDay(new Date(latest.completedAt)) : null;
+export function reviewCycleStart(attempts: PackAttempt[], entryId: string, now = new Date()): Date | null {
+  const reviews = countedAttempts(attempts, entryId).reverse();
+  if (reviews.length === 0) return null;
+
+  let boundary: Date | null = null;
+  let previousDueAt: Date | null = null;
+
+  for (const attempt of reviews) {
+    const reviewedAt = new Date(attempt.review.reviewedAt);
+
+    if (previousDueAt && reviewedAt.getTime() >= previousDueAt.getTime()) {
+      boundary = previousDueAt;
+    }
+
+    previousDueAt = new Date(attempt.review.dueAt);
+  }
+
+  if (previousDueAt && previousDueAt.getTime() <= now.getTime()) {
+    return previousDueAt;
+  }
+
+  return boundary;
 }
 
 /**

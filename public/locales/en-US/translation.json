@@ -1210,7 +1210,7 @@
       "cards": "Cards",
       "theory-review": "Theory"
     },
-    "modeBadgesHint": "Result of each mode in the current cycle: test and cards use the latest attempt, theory averages all sections. It resets after the review date.",
+    "modeBadgesHint": "Result of each mode: test and cards use the latest attempt, theory averages all sections. It resets only once the review date arrives.",
     "noSets": "No sets yet.",
     "tasksCount": "Tasks: {{count}}",
     "start": "Start",

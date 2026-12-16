@@ -109,7 +109,7 @@ describe('selectTopicProgress', () => {
     expect(progress.modes).toEqual({ cards: 0, test: 0, 'theory-review': 0 });
   });
 
-  it('counts only the current cycle and keeps the latest result per mode', () => {
+  it('keeps progress before the review date passes, even after a rating', () => {
     const reviewed = {
       ...attempt('reviewed', 80, '2020-01-05T10:00:00.000Z'),
       review: {
@@ -131,10 +131,79 @@ describe('selectTopicProgress', () => {
     const progress = selectTopicProgress(attempts, [], 'topic');
 
     expect(progress.due).toBe(false);
-    expect(progress.cycleAttempts.map((item) => item.id)).toEqual(['cards', 'reviewed']);
+    expect(progress.cycleAttempts.map((item) => item.id)).toEqual(['cards', 'reviewed', 'old']);
     expect(progress.mastery).toBe(60);
     expect(progress.modes).toEqual({ cards: 60, test: 80, 'theory-review': 0 });
-    expect(progress.trend).toEqual([80, 60]);
+    expect(progress.trend).toEqual([40, 80, 60]);
+  });
+
+  it('starts a new cycle at the due date that has passed', () => {
+    const first = {
+      ...attempt('first', 90, '2020-01-01T10:00:00.000Z'),
+      review: {
+        counted: true,
+        dueAt: '2020-01-02T00:00:00.000Z',
+        ease: 2.5,
+        intervalDays: 1,
+        rating: 'good' as const,
+        reps: 1,
+        reviewedAt: '2020-01-01T10:01:00.000Z',
+      },
+    };
+    const second = {
+      ...attempt('second', 70, '2020-01-03T10:00:00.000Z'),
+      review: {
+        counted: true,
+        dueAt: '2999-01-01T00:00:00.000Z',
+        ease: 2.5,
+        intervalDays: 1,
+        rating: 'good' as const,
+        reps: 2,
+        reviewedAt: '2020-01-03T10:01:00.000Z',
+      },
+    };
+    const attempts = [attempt('before', 30, '2019-12-30T10:00:00.000Z'), first, second];
+
+    const progress = selectTopicProgress(attempts, [], 'topic');
+
+    expect(progress.due).toBe(false);
+    expect(progress.cycleAttempts.map((item) => item.id)).toEqual(['second']);
+    expect(progress.mastery).toBe(70);
+    expect(progress.modes.test).toBe(70);
+  });
+
+  it('does not reset progress when reviewing early', () => {
+    const first = {
+      ...attempt('first', 80, '2020-01-01T10:00:00.000Z'),
+      review: {
+        counted: true,
+        dueAt: '2020-01-10T00:00:00.000Z',
+        ease: 2.5,
+        intervalDays: 9,
+        rating: 'good' as const,
+        reps: 1,
+        reviewedAt: '2020-01-01T10:01:00.000Z',
+      },
+    };
+    const early = {
+      ...attempt('early', 60, '2020-01-03T10:00:00.000Z'),
+      review: {
+        counted: true,
+        dueAt: '2999-01-01T00:00:00.000Z',
+        ease: 2.5,
+        intervalDays: 9,
+        rating: 'good' as const,
+        reps: 2,
+        reviewedAt: '2020-01-03T10:01:00.000Z',
+      },
+    };
+    const attempts = [attempt('mid', 70, '2020-01-02T10:00:00.000Z'), first, early];
+
+    const progress = selectTopicProgress(attempts, [], 'topic');
+
+    expect(progress.due).toBe(false);
+    expect(progress.cycleAttempts.map((item) => item.id)).toEqual(['early', 'mid', 'first']);
+    expect(progress.mastery).toBe(60);
   });
 
   it('scores theory by section coverage instead of the last section', () => {
