@@ -80,6 +80,7 @@ export default defineConfig(({ command }) => {
         sizesBackgroundTransparent: sizesBackgroundTransparent,
         sizesBackgroundWhite: sizesBackgroundWhite,
         sizesFavicon: sizesFavicon,
+        faviconFileName: 'icon-64x64-favicon.ico',
       }),
       createHtmlPlugin({
         minify: true,
@@ -166,6 +167,7 @@ export default defineConfig(({ command }) => {
             sizesBackgroundWhite: sizesManifestWhite,
             sizesBackgroundTransparent: sizesBackgroundTransparent,
             sizesFavicon: sizesFavicon,
+            faviconFileName: 'icon-64x64-favicon.ico',
           }),
         },
       }),
