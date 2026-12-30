@@ -1,0 +1,16 @@
+node_modules
+**/node_modules
+**/dist
+**/build
+.data
+.data*
+.git
+.github
+.env
+.env.*
+!.env.example
+**/.vite
+**/.tanstack
+coverage
+*.log
+docs/*.local.md

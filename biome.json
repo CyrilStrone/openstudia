@@ -1,20 +1,19 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.4.15/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
   "files": {
     "ignoreUnknown": false,
     "includes": [
-      "src/**",
-      "!src/**/*.md",
+      "workspaces/**/src/**",
+      "workspaces/**/tests/**",
+      "!**/*.md",
       "*.ts",
       "*.tsx",
       "*.js",
       "*.jsx",
-      ".storybook/**/*.tsx",
-      ".storybook-stories/**",
-      "!coverage",
-      "!node_modules",
-      "!build",
-      "!dist"
+      "!**/coverage",
+      "!**/node_modules",
+      "!**/build",
+      "!**/dist"
     ]
   },
   "formatter": {

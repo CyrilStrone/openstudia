@@ -4,14 +4,15 @@ Guidance for AI coding agents working in this repository.
 
 ## Project Overview
 
-This repository is **OpenStudia**, a local-first React SPA for learning from installable content packs. A pack is a course or subject with sections, Markdown theory, and authored or AI-generated test sets; packs are fetched from a public content manifest and stored in IndexedDB.
+This repository is **OpenStudia**, a React SPA plus a small Fastify/SQLite backend for learning from installable content packs. A pack is a course or subject with sections, Markdown theory, and authored or AI-generated test sets; packs are fetched from a public content manifest. Each user account stores its own state on the server; registration is closed and administrators create users.
 
 Expected work includes:
 
-- pack manifest, install/update flow and local pack storage
+- pack manifest, install/update flow and pack storage
+- user accounts, admin user management, server state and encrypted AI keys
 - AI provider configuration and test generation
 - generic task rendering and grading
-- local persistence, progress and pack attempts
+- progress and pack attempts
 - localization
 - PWA behavior
 
@@ -23,8 +24,9 @@ This is an application repository, not a reusable package.
 - TypeScript 6 (strict)
 - Vite 8
 - TanStack Router
-- TanStack DB (`localStorage` and IndexedDB collections)
+- TanStack DB (`localStorage` and IndexedDB collections) as the local cache
 - AI SDK + `@ai-sdk/openai-compatible`
+- Fastify 5 + `better-sqlite3` (SQLite WAL) + Zod contracts
 - shadcn/ui-style components on Radix
 - Tailwind CSS 4
 - dnd-kit
@@ -34,49 +36,57 @@ This is an application repository, not a reusable package.
 - Vite PWA
 - Vitest
 - Biome
-- npm
+- pnpm workspaces
 
 ## Commands
 
-Development:
+Development (backend on `:4000`, frontend on `:5173` with `/api` proxy):
 
 ```bash
-npm start
+corepack pnpm install
+corepack pnpm dev
 ```
 
-Validation:
+Production build and validation:
 
 ```bash
-npm run check
-npm test
-npm run build
+corepack pnpm build
+corepack pnpm check
+corepack pnpm test
 ```
 
 Minimum validation before completing work:
 
 ```bash
-npm run check
-npm test
-npm run build
+corepack pnpm check
+corepack pnpm test
+corepack pnpm build
 ```
 
 ## Project Structure
 
-- `src/main.tsx` — entry point and service worker bootstrap
-- `src/app.tsx` — provider tree
-- `src/core/router/` — routes
-- `src/core/i18n/` — i18next setup
-- `src/components/ui/` — shared UI primitives
-- `src/features/ai/` — provider client and error mapping
-- `src/features/storage/` — TanStack DB collections and API-key storage
-- `src/features/packs/` — pack schemas, install/update service, manifest provider, AI generation, grading and generic test runner data
-- `src/features/sync/` — global manual/automatic Git snapshot, GitHub contents API and conflict handling
-- `src/features/theory/` — Markdown rendering
-- `src/pages/library/` — subject selection, catalog, entry modes, theory, generic test runner
-- `src/pages/progress/` — results for the active subject
-- `public/locales/` — UI translations
-- `public/icons/` — generated icons (never edit manually)
-- `build/` — generated output (never edit manually)
+- `workspaces/lib-contracts/` — shared Zod schemas (`@openstudia/contracts`): packs, practice, settings, app state, auth and API DTOs
+- `workspaces/app-backend/` — Fastify API, SQLite migrations, auth/sessions, per-user state, encrypted AI keys, snapshot import
+- `workspaces/app-frontend/` — React app (all frontend code lives here)
+  - `src/main.tsx` — entry point and service worker bootstrap
+  - `src/app.tsx` — provider tree
+  - `src/core/router/` — routes
+  - `src/core/i18n/` — i18next setup
+  - `src/components/ui/` — shared UI primitives
+  - `src/features/ai/` — provider client and error mapping
+  - `src/features/auth/` — login, account settings, admin user management
+  - `src/features/server/` — server state autosave and conflict dialog
+  - `src/features/storage/` — TanStack DB collections, server state hydration, API-key memory cache
+  - `src/features/packs/` — pack install/update service, manifest provider, AI generation, grading and generic test runner data
+  - `src/features/theory/` — Markdown rendering
+  - `src/pages/library/` — subject selection, catalog, entry modes, theory, generic test runner
+  - `src/pages/progress/` — results for the active subject
+  - `public/locales/` — UI translations
+  - `public/content/` — content packs
+  - `public/icons/` — generated icons (never edit manually)
+  - `build/` — generated output (never edit manually)
+- `.env.example` — server and frontend build environment template
+- `Dockerfile` — single-container build (Fastify serves API + built SPA)
 
 ## TypeScript Rules
 
@@ -111,15 +121,12 @@ Rules:
 
 ## Data and Storage
 
-- Use TanStack DB for persisted app data.
-- `settings` uses `localStorageCollectionOptions`.
-- `packs` stores installed pack configs and downloaded theory; `packTestSets` stores downloaded, user-added, and AI-generated test sets; `packAttempts` stores generic test results.
-- Git sync is global: one snapshot covers every installed pack, test set, and attempt. It is manual by default, with optional auto-sync on launch and on meaningful local events. Auto-sync is centralized in `sync.provider.tsx`; pages must not call GitHub sync directly. Toggles are per-device and stored outside the snapshot. A snapshot contains every collection except the AI API key, plus the appearance preference (primary color and theme); the GitHub token is stored separately and never synced. Reject public repositories.
-- Auto-sync reacts to installed/updated packs, test sets, and attempts. Deletes are ignored so clearing local data cannot wipe the remote snapshot.
-- Version history lists the commits that touched the snapshot file. Restoring a version applies it locally and writes it back as a new commit; version 2 snapshots migrate on read, version 1 is rejected as incompatible.
-- Sync errors and conflicts never interrupt a run. Keep the dialog closed while `useIsRunActive()` is true, then show it afterwards; auto-sync and its retries pause until the dialog is resolved.
-- Event-triggered auto-sync stays quiet: the brand shows the loading state, but it does not add success toasts.
-- Do not put the API key in TanStack DB, exports, logs, or generated tests.
+- TanStack DB is the local cache; the server is the source of truth. `settings` uses `localStorageCollectionOptions`. `packs` stores installed pack configs and downloaded theory; `packTestSets` stores downloaded, user-added, and AI-generated test sets; `packAttempts` stores generic test results; `practiceSessions` stores practice sessions.
+- Each user owns one JSON app state on the server (`GET/PUT /api/state` with `baseRevision`); `AppStateSchema` in `@openstudia/contracts` includes settings, appearance (primary color and theme), packs, test sets, attempts, and practice sessions.
+- On login the server state replaces the local cache; on every change `ProviderServerSync` debounce-saves the whole state. A `409 STATE_CONFLICT` opens the conflict dialog (use server data or keep local data) and pauses autosave until resolved. Pages must not call the state API directly.
+- Logout clears local IndexedDB/localStorage data so accounts never share cached data on one device.
+- The AI API key is not part of the app state. It is stored encrypted (AES-256-GCM) in `user_ai_keys`, loaded into memory after login, and never written to TanStack DB, exports, logs, or generated tests.
+- Do not bring back GitHub/Git snapshot sync. The old snapshot file can be imported once with `pnpm import:snapshot <file>`.
 - Validate every downloaded pack, theory reference, and test set with Zod before writing it to storage.
 - Validate all AI-generated rows with Zod before inserting them.
 
@@ -153,7 +160,7 @@ Do not duplicate score formulas in components. When changing grading rules, upda
 
 ## Content packs
 
-Packs live under `public/content/`. The root `manifest.json` lists available packs; each pack has a `pack.json` with sections, theory paths, and authored test sets.
+Packs live under `workspaces/app-frontend/public/content/`. The root `manifest.json` lists available packs; each pack has a `pack.json` with sections, theory paths, and authored test sets.
 
 Rules:
 
@@ -166,9 +173,9 @@ Rules:
 - A pack version lives in both the manifest and `pack.json`; updates compare versions and replace bundled theory/tests without touching user-added tests or attempts.
 - Optional `appearance` (`accent` hex colour and `pattern`: `grid`, `dots`, `stripes`, `waves`) decorates the subject card; packs without it get a colour derived from their id.
 - A pack is single-language: `language` sets the task/test language, `theoryLanguage` sets theory, metadata, and AI explanations. Pack titles, descriptions, and group titles are plain strings in `theoryLanguage`.
-- Theory Markdown lives under `public/content/packs/<packId>/theory/` as one file per entry and may use GFM tables and registered `theory-*` fences.
+- Theory Markdown lives under `workspaces/app-frontend/public/content/packs/<packId>/theory/` as one file per entry and may use GFM tables and registered `theory-*` fences.
 - A `##` theory heading ending with `<!-- review: skip -->` stays in theory and its table of contents but is left out of theory review and AI prompts.
-- Authored test sets live under `public/content/packs/<packId>/tests/` and use generic task types: `single-choice`, `multiple-choice`, `short-answer`, `cloze`, `spot-error`, `open-response`, `code-line`, `code-block`. Code tasks are opt-in: a pack lists them in `generation.taskTypes`.
+- Authored test sets live under `workspaces/app-frontend/public/content/packs/<packId>/tests/` and use generic task types: `single-choice`, `multiple-choice`, `short-answer`, `cloze`, `spot-error`, `open-response`, `code-line`, `code-block`. Code tasks are opt-in: a pack lists them in `generation.taskTypes`.
 - AI generation builds extra test sets from a section's theory, rules, prompts, and pack `generation` instructions; open responses are graded by AI against the task rubric.
 - Prompts are layered: pack prompts → entry `prompts.generation` → entry mode prompt → `promptNotes`. Add entry-level prompts when a topic needs stricter ambiguity rules.
 - User can add test sets by URL; downloaded pack content must remain replaceable.
@@ -202,7 +209,7 @@ Rules:
 ## Internationalization
 
 - UI supports `ru-RU` and `en-US`, with `ru-RU` as the fallback.
-- Locale files live under `public/locales/ru-RU/` and `public/locales/en-US/`.
+- Locale files live under `workspaces/app-frontend/public/locales/ru-RU/` and `workspaces/app-frontend/public/locales/en-US/`.
 - Pack content does not follow the UI language: theory and metadata use the pack `theoryLanguage`, tasks use the pack `language`.
 - AI explanations and grading feedback use the pack `theoryLanguage`.
 - Add keys to both locale files.
@@ -225,9 +232,9 @@ Rules:
 
 ## Safe Completion Checklist
 
-- `npm run check` passes.
-- `npm test` passes.
-- `npm run build` passes.
+- `corepack pnpm check` passes.
+- `corepack pnpm test` passes.
+- `corepack pnpm build` passes.
 - No Jenesei UI kit imports remain.
 - No API key leaks into stored rows, exports, or logs.
 - AI output is schema-validated.
