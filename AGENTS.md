@@ -83,7 +83,7 @@ corepack pnpm build
   - `src/pages/progress/` — results for the active subject
   - `public/locales/` — UI translations
   - `public/content/` — content packs
-  - `public/icons/` — generated icons (never edit manually)
+  - `public/assets/icons/` — generated icons, `icon.svg` source, `public/favicon.ico` and `public/manifest.webmanifest` (generated files are never edited manually)
   - `build/` — generated output (never edit manually)
 - `.env.example` — server and frontend build environment template
 - `Dockerfile` — single-container build (Fastify serves API + built SPA)

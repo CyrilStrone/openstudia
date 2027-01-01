@@ -1,4 +1,4 @@
-import { generateManifestIcons, pluginUpdateIcons, pluginWriteBuildInfo } from '@jenesei-software/jenesei-plugin-vite';
+import { pluginUpdateIcons, pluginWriteBuildInfo } from '@jenesei-software/jenesei-plugin-vite';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig, loadEnv } from 'vite';
@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 
 const appDirectory = path.dirname(fileURLToPath(import.meta.url));
 
-export default defineConfig(({ command }) => {
+export default defineConfig(() => {
   const env = loadEnv('', path.resolve(appDirectory, '../..'));
 
   const require = createRequire(import.meta.url);
@@ -26,7 +26,6 @@ export default defineConfig(({ command }) => {
   const VITE_OUTPUT_DIR = env.VITE_OUTPUT_DIR || 'build';
   const VITE_BASE_PATH = env.VITE_BASE_PATH || '/';
   const publicBasePath = VITE_BASE_PATH.endsWith('/') ? VITE_BASE_PATH : `${VITE_BASE_PATH}/`;
-  const htmlPublicBasePath = command === 'serve' ? '/' : publicBasePath;
 
   const environmentValue = env.VITE_NODE_ENV ?? 'prod';
   if (!['prod', 'dev', 'test'].includes(environmentValue)) {
@@ -40,9 +39,12 @@ export default defineConfig(({ command }) => {
   };
   const robotsMetaContent = robotsMeta[environment];
 
+  const publicDirectory = path.resolve(appDirectory, 'public');
+  const iconsDirectory = path.resolve(publicDirectory, 'assets/icons');
   const appleTouchSize = 180;
-  const sizesBackgroundTransparent = [57, 64, 72, 76, 114, 120, 144, 152, 192, 256, 384, 512];
-  const sizesFavicon = [64];
+  const iconSizes = [57, 64, 72, 76, 114, 120, 144, 152, 180, 192, 256, 384, 512];
+  const faviconSizes = [16, 32, 48];
+  const sizesBackgroundTransparent = iconSizes.filter((size) => size !== appleTouchSize);
   const backgroundIcons = [
     {
       sizes: [appleTouchSize],
@@ -89,14 +91,29 @@ export default defineConfig(({ command }) => {
     plugins: [
       tailwindcss(),
       pluginUpdateIcons({
-        pathInputFile: path.resolve(appDirectory, 'public/logos/logo.png'),
-        pathOutputDirectory: path.resolve(appDirectory, 'public/icons'),
+        pathInputFile: path.join(iconsDirectory, 'icon.svg'),
+        pathOutputDirectory: iconsDirectory,
+        pathFaviconOutputDirectory: publicDirectory,
         prefix: 'icon',
+        iconDensity: 300,
+        faviconDensity: 300,
         sizesBackgroundTransparent: sizesBackgroundTransparent,
         sizesBackgroundWhite: [],
         backgroundIcons: backgroundIcons,
-        sizesFavicon: sizesFavicon,
-        faviconFileName: 'icon-64x64-favicon.ico',
+        sizesFavicon: faviconSizes,
+        manifest: {
+          path: path.join(publicDirectory, 'manifest.webmanifest'),
+          name: VITE_DEFAULT_NAME,
+          shortName: VITE_DEFAULT_NAME_SHORT,
+          description: VITE_DEFAULT_DESCRIPTION,
+          startUrl: '/',
+          display: 'standalone',
+          backgroundColor: '#ffffff',
+          themeColor: VITE_DEFAULT_THEME_COLOR,
+          iconsPath: '/assets/icons',
+          maskableFromSize: 192,
+          faviconInManifest: false,
+        },
       }),
       createHtmlPlugin({
         minify: true,
@@ -107,8 +124,6 @@ export default defineConfig(({ command }) => {
             title: VITE_DEFAULT_NAME_SHORT,
             themeColor: VITE_DEFAULT_THEME_COLOR,
             robotsMeta: robotsMetaContent,
-            icon180: `${htmlPublicBasePath}icons/icon-180x180.png`,
-            icon64Fav: `${htmlPublicBasePath}icons/icon-64x64-favicon.ico`,
           },
         },
       }),
@@ -159,28 +174,7 @@ export default defineConfig(({ command }) => {
         devOptions: {
           enabled: false,
         },
-        manifest: {
-          display: 'standalone',
-          orientation: 'portrait',
-          name: VITE_DEFAULT_NAME,
-          short_name: VITE_DEFAULT_NAME_SHORT,
-          theme_color: VITE_DEFAULT_THEME_COLOR,
-          background_color: VITE_DEFAULT_THEME_COLOR,
-          description: VITE_DEFAULT_DESCRIPTION,
-          scope: publicBasePath,
-          start_url: publicBasePath,
-          icons: generateManifestIcons({
-            path: 'icons',
-            prefix: 'icon',
-            sizesBackgroundWhite: [],
-            sizesBackgroundTransparent: sizesBackgroundTransparent,
-            backgroundIcons: backgroundIcons,
-            sizesFavicon: sizesFavicon,
-            faviconFileName: 'icon-64x64-favicon.ico',
-            maskableFromSize: 192,
-            faviconInManifest: false,
-          }),
-        },
+        manifest: false,
       }),
       pluginWriteBuildInfo({
         pathBuildInfo: buildInfoPath,

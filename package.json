@@ -18,8 +18,9 @@
     "lint:check": "biome check .",
     "lint": "biome check --write .",
     "format": "biome format --write .",
+    "icons:check": "node scripts/check-icons.mjs",
     "import:snapshot": "pnpm --filter @openstudia/backend import:snapshot",
-    "check": "pnpm lint:check && pnpm typecheck && pnpm test"
+    "check": "pnpm lint:check && pnpm icons:check && pnpm typecheck && pnpm test"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.3.12",
