@@ -1,9 +1,7 @@
 {
   "app": {
     "name": "OpenStudia",
-    "tagline": "Learn anything",
-    "localOnly": "Your account data is stored on the server and available on every device.",
-    "serverBadge": "Synced"
+    "tagline": "Learn anything"
   },
   "nav": {
     "tests": "Tests",

@@ -1,7 +1,6 @@
 import { AppBrand } from '@local/components/app-brand';
 import { SelectLanguage } from '@local/components/select-language';
 import { ThemeToggle } from '@local/components/theme-toggle';
-import { Badge } from '@local/components/ui/badge';
 import { usePWA } from '@local/contexts/context-pwa';
 import { useOnlineStatus } from '@local/core/hooks/use-online-status';
 import { useSubject } from '@local/features/subjects/subject.provider';
@@ -100,14 +99,10 @@ export function LayoutApp() {
               {t('nav.changeSubject')}
             </Link>
           )}
-          <div className='rounded-xl border bg-background/60 p-3'>
-            <div className='flex items-center justify-between gap-2'>
-              <Badge variant='outline'>{t('app.serverBadge')}</Badge>
-              <ThemeToggle compact />
-            </div>
-            <p className='mt-2 text-[11px] leading-4 text-muted-foreground'>{t('app.localOnly')}</p>
+          <div className='flex items-center justify-between gap-2'>
+            <SelectLanguage compact />
+            <ThemeToggle compact />
           </div>
-          <SelectLanguage />
         </div>
       </aside>
 
